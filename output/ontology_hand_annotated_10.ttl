@@ -1,0 +1,850 @@
+@prefix dbr: <http://dbpedia.org/resource/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://schema.org/> .
+@prefix sl: <https://syeda-khadija-hassan.github.io/spaceliablity/ontology#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/damage/D1> a owl:NamedIndividual,
+        sl:SurfaceDamage ;
+    rdfs:label "House in India hit by Badr-B debris" ;
+    sl:causedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
+    sl:damageDate "2026-12-01T00:00:00"^^xsd:dateTime ;
+    sl:harmsNationalOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IN> ;
+    sl:victimExcludedUnderArticleVIIb false .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/damage/D2> a owl:NamedIndividual,
+        sl:InSpaceDamage ;
+    rdfs:label "Badr-B debris hits an Indian satellite" ;
+    sl:causedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
+    sl:damageDate "2026-12-01T00:00:00"^^xsd:dateTime ;
+    sl:harmsNationalOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IN> ;
+    sl:victimExcludedUnderArticleVIIb false .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/damage/D3> a owl:NamedIndividual,
+        sl:SurfaceDamage ;
+    rdfs:label "House in Pakistan hit by Badr-B debris" ;
+    sl:causedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
+    sl:damageDate "2026-12-01T00:00:00"^^xsd:dateTime ;
+    sl:harmsNationalOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:victimExcludedUnderArticleVIIb false .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/damage/D4> a owl:NamedIndividual,
+        sl:SurfaceDamage ;
+    rdfs:label "Invited foreign national injured near launch area" ;
+    sl:causedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
+    sl:damageDate "2026-12-01T00:00:00"^^xsd:dateTime ;
+    sl:harmsNationalOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IN> ;
+    sl:victimExcludedUnderArticleVIIb true .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/damage/D5> a owl:NamedIndividual,
+        sl:AircraftDamage ;
+    rdfs:label "Aircraft in flight hit by Bangabandhu-1 debris" ;
+    sl:causedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-044A> ;
+    sl:damageDate "2026-12-01T00:00:00"^^xsd:dateTime ;
+    sl:harmsNationalOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IN> ;
+    sl:victimExcludedUnderArticleVIIb false .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/ontology-hand10> a owl:Ontology ;
+    owl:imports <https://syeda-khadija-hassan.github.io/spaceliablity/ontology> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/1990-059A> a sl:Identifier ;
+    sl:cosparID "1990-059A" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2001-056C> a sl:Identifier ;
+    sl:cosparID "2001-056C" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2011-042A> a sl:Identifier ;
+    sl:cosparID "2011-042A" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2013-066S> a sl:Identifier ;
+    sl:cosparID "2013-066S" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2018-044A> a sl:Identifier ;
+    sl:cosparID "2018-044A" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2018-056B> a sl:Identifier ;
+    sl:cosparID "2018-056B" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2024-083C> a sl:Identifier ;
+    sl:cosparID "2024-083C" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2024-104A> a sl:Identifier ;
+    sl:cosparID "2024-104A" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2025-009AW> a sl:Identifier ;
+    sl:cosparID "2025-009AW" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2025-164A> a sl:Identifier ;
+    sl:cosparID "2025-164A" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/1990-059> a owl:NamedIndividual,
+        sl:Launch ;
+    sl:fromSite <https://syeda-khadija-hassan.github.io/spaceliablity/id/site/XSC> ;
+    sl:usesVehicle <https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Long-March-2E> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2001-056> a owl:NamedIndividual,
+        sl:Launch ;
+    sl:fromSite <https://syeda-khadija-hassan.github.io/spaceliablity/id/site/GIK-5> ;
+    sl:usesVehicle <https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Zenit-2> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2011-042> a owl:NamedIndividual,
+        sl:Launch ;
+    sl:fromSite <https://syeda-khadija-hassan.github.io/spaceliablity/id/site/XSC> ;
+    sl:usesVehicle <https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Long-March-3B> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2013-066> a owl:NamedIndividual,
+        sl:Launch ;
+    sl:fromSite <https://syeda-khadija-hassan.github.io/spaceliablity/id/site/YAS> ;
+    sl:usesVehicle <https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Dnepr> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2018-044> a owl:NamedIndividual,
+        sl:Launch ;
+    sl:fromSite <https://syeda-khadija-hassan.github.io/spaceliablity/id/site/KSC> ;
+    sl:usesVehicle <https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Falcon-9> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2018-056> a owl:NamedIndividual,
+        sl:Launch ;
+    sl:fromSite <https://syeda-khadija-hassan.github.io/spaceliablity/id/site/JQ> ;
+    sl:usesVehicle <https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Long-March-2C> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2024-083> a owl:NamedIndividual,
+        sl:Launch ;
+    sl:fromSite <https://syeda-khadija-hassan.github.io/spaceliablity/id/site/WEN> ;
+    sl:usesVehicle <https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Long-March-5> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2024-104> a owl:NamedIndividual,
+        sl:Launch ;
+    sl:fromSite <https://syeda-khadija-hassan.github.io/spaceliablity/id/site/XSC> ;
+    sl:usesVehicle <https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Long-March-3B> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2025-009> a owl:NamedIndividual,
+        sl:Launch ;
+    sl:fromSite <https://syeda-khadija-hassan.github.io/spaceliablity/id/site/VSFBS> ;
+    sl:usesVehicle <https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Falcon-9> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2025-164> a owl:NamedIndividual,
+        sl:Launch ;
+    sl:fromSite <https://syeda-khadija-hassan.github.io/spaceliablity/id/site/XSC> ;
+    sl:usesVehicle <https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Kuaizhou-1A> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/org/BSCL> a owl:NamedIndividual,
+        sl:Company ;
+    rdfs:label "Bangladesh Satellite Company Ltd" ;
+    sl:belongsToState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BD> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/org/PAU> a owl:NamedIndividual,
+        sl:University ;
+    rdfs:label "Pakistan Airforce Univ." ;
+    sl:belongsToState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/site/GIK-5> a owl:NamedIndividual,
+        sl:LaunchSite ;
+    rdfs:label "Baykonur GIK-5 (Site 45)" ;
+    geo1:lat 45.92 ;
+    geo1:long 63.34 ;
+    sl:locatedIn <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/site/JQ> a owl:NamedIndividual,
+        sl:LaunchSite ;
+    rdfs:label "Jiuquan Space Center" ;
+    geo1:lat 40.96 ;
+    geo1:long 100.29 ;
+    sl:locatedIn <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/site/KSC> a owl:NamedIndividual,
+        sl:LaunchSite ;
+    rdfs:label "NASA Kennedy Space Center, Florida" ;
+    geo1:lat 28.5 ;
+    geo1:long -80.57 ;
+    sl:locatedIn <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/site/VSFBS> a owl:NamedIndividual,
+        sl:LaunchSite ;
+    rdfs:label "Vandenberg SFB South, California" ;
+    geo1:lat 34.73 ;
+    geo1:long -120.57 ;
+    sl:locatedIn <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/site/WEN> a owl:NamedIndividual,
+        sl:LaunchSite ;
+    rdfs:label "Wenchang Space Center" ;
+    geo1:lat 19.61 ;
+    geo1:long 110.95 ;
+    sl:locatedIn <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/site/YAS> a owl:NamedIndividual,
+        sl:LaunchSite ;
+    rdfs:label "Yasniy, Dombarovskiy" ;
+    geo1:lat 51.09 ;
+    geo1:long 59.85 ;
+    sl:locatedIn <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BT> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Bhutan"@en ;
+    schema1:identifier "BT" ;
+    owl:sameAs dbr:Bhutan,
+        wd:Q917 ;
+    sl:liabilityStatus sl:NoAction .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/FR> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "France"@en ;
+    schema1:identifier "FR" ;
+    owl:sameAs dbr:France,
+        wd:Q142 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IL> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Israel"@en ;
+    schema1:identifier "IL" ;
+    owl:sameAs dbr:Israel,
+        wd:Q801 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IR> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Iran"@en ;
+    schema1:identifier "IR" ;
+    owl:sameAs dbr:Iran,
+        wd:Q794 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IT> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Italy"@en ;
+    schema1:identifier "IT" ;
+    owl:sameAs dbr:Italy,
+        wd:Q38 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/JP> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Japan"@en ;
+    schema1:identifier "JP" ;
+    owl:sameAs dbr:Japan,
+        wd:Q17 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KP> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "North Korea"@en ;
+    schema1:identifier "KP" ;
+    owl:sameAs dbr:North_Korea,
+        wd:Q423 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KR> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "South Korea"@en ;
+    schema1:identifier "KR" ;
+    owl:sameAs dbr:South_Korea,
+        wd:Q884 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/LK> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Sri Lanka"@en ;
+    schema1:identifier "LK" ;
+    owl:sameAs dbr:Sri_Lanka,
+        wd:Q854 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/NP> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Nepal"@en ;
+    schema1:identifier "NP" ;
+    owl:sameAs dbr:Nepal,
+        wd:Q837 ;
+    sl:liabilityStatus sl:SignedOnly .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/NZ> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "New Zealand"@en ;
+    schema1:identifier "NZ" ;
+    owl:sameAs dbr:New_Zealand,
+        wd:Q664 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/UA> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Ukraine"@en ;
+    schema1:identifier "UA" ;
+    owl:sameAs dbr:Ukraine,
+        wd:Q212 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Dnepr> a owl:NamedIndividual,
+        sl:LaunchVehicle ;
+    rdfs:label "Dnepr" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Kuaizhou-1A> a owl:NamedIndividual,
+        sl:LaunchVehicle ;
+    rdfs:label "Kuaizhou-1A" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Long-March-2C> a owl:NamedIndividual,
+        sl:LaunchVehicle ;
+    rdfs:label "Long March 2C" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Long-March-2E> a owl:NamedIndividual,
+        sl:LaunchVehicle ;
+    rdfs:label "Long March 2E" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Long-March-5> a owl:NamedIndividual,
+        sl:LaunchVehicle ;
+    rdfs:label "Long March 5" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Zenit-2> a owl:NamedIndividual,
+        sl:LaunchVehicle ;
+    rdfs:label "Zenit-2" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/org/IST> a owl:NamedIndividual,
+        sl:Organisation ;
+    rdfs:label "Institute of Space Technology" ;
+    sl:belongsToState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Falcon-9> a owl:NamedIndividual,
+        sl:LaunchVehicle ;
+    rdfs:label "Falcon 9" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/vehicle/Long-March-3B> a owl:NamedIndividual,
+        sl:LaunchVehicle ;
+    rdfs:label "Long March 3B" .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ) ] ;
+            owl:onProperty sl:hasLaunchingState ],
+        owl:NamedIndividual,
+        sl:Satellite ;
+    rdfs:label "Badr-1" ;
+    sl:cosparID "1990-059A" ;
+    sl:hasInternationalDesignator <https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/1990-059A> ;
+    sl:isInOrbit true ;
+    sl:launchedByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromFacilityOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromTerritoryOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedOn <https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/1990-059> ;
+    sl:objectName "Badr-1" ;
+    sl:ownedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/org/SUPARCO> ;
+    sl:procuredByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ) ] ;
+            owl:onProperty sl:hasLaunchingState ],
+        owl:NamedIndividual,
+        sl:Satellite ;
+    rdfs:label "PakSat-1R" ;
+    sl:cosparID "2011-042A" ;
+    sl:hasInternationalDesignator <https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2011-042A> ;
+    sl:isInOrbit true ;
+    sl:launchedByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromFacilityOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromTerritoryOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedOn <https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2011-042> ;
+    sl:objectName "PakSat-1R" ;
+    sl:ownedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/org/SUPARCO> ;
+    sl:procuredByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ) ] ;
+            owl:onProperty sl:hasLaunchingState ],
+        owl:NamedIndividual,
+        sl:Satellite ;
+    rdfs:label "iCube-1" ;
+    sl:cosparID "2013-066S" ;
+    sl:hasInternationalDesignator <https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2013-066S> ;
+    sl:isInOrbit true ;
+    sl:launchedByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
+    sl:launchedFromFacilityOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
+    sl:launchedFromTerritoryOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
+    sl:launchedOn <https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2013-066> ;
+    sl:objectName "iCube-1" ;
+    sl:ownedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/org/IST> ;
+    sl:procuredByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ) ] ;
+            owl:onProperty sl:hasLaunchingState ],
+        owl:NamedIndividual,
+        sl:Satellite ;
+    rdfs:label "PRSS-1" ;
+    sl:cosparID "2018-056B" ;
+    sl:hasInternationalDesignator <https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2018-056B> ;
+    sl:isInOrbit true ;
+    sl:launchedByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromFacilityOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromTerritoryOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedOn <https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2018-056> ;
+    sl:objectName "PRSS-1" ;
+    sl:ownedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/org/SUPARCO> ;
+    sl:procuredByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ) ] ;
+            owl:onProperty sl:hasLaunchingState ],
+        owl:NamedIndividual,
+        sl:Satellite ;
+    rdfs:label "ICUBE-Q" ;
+    sl:cosparID "2024-083C" ;
+    sl:hasInternationalDesignator <https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2024-083C> ;
+    sl:isInOrbit true ;
+    sl:launchedByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromFacilityOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromTerritoryOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedOn <https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2024-083> ;
+    sl:objectName "ICUBE-Q" ;
+    sl:ownedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/org/IST> ;
+    sl:procuredByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ) ] ;
+            owl:onProperty sl:hasLaunchingState ],
+        owl:NamedIndividual,
+        sl:Satellite ;
+    rdfs:label "PakSat-MM1" ;
+    sl:cosparID "2024-104A" ;
+    sl:hasInternationalDesignator <https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2024-104A> ;
+    sl:isInOrbit true ;
+    sl:launchedByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromFacilityOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromTerritoryOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedOn <https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2024-104> ;
+    sl:objectName "PakSat-MM1" ;
+    sl:ownedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/org/SUPARCO> ;
+    sl:procuredByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ) ] ;
+            owl:onProperty sl:hasLaunchingState ],
+        owl:NamedIndividual,
+        sl:Satellite ;
+    rdfs:label "PAUSAT-1" ;
+    sl:cosparID "2025-009AW" ;
+    sl:hasInternationalDesignator <https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2025-009AW> ;
+    sl:isInOrbit true ;
+    sl:launchedByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:launchedFromFacilityOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:launchedFromTerritoryOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:launchedOn <https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2025-009> ;
+    sl:objectName "PAUSAT-1" ;
+    sl:ownedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/org/PAU> ;
+    sl:procuredByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ) ] ;
+            owl:onProperty sl:hasLaunchingState ],
+        owl:NamedIndividual,
+        sl:Satellite ;
+    rdfs:label "PRSC-S1" ;
+    sl:cosparID "2025-164A" ;
+    sl:hasInternationalDesignator <https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2025-164A> ;
+    sl:isInOrbit true ;
+    sl:launchedByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromFacilityOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedFromTerritoryOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:launchedOn <https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2025-164> ;
+    sl:objectName "PRSC-S1" ;
+    sl:ownedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/org/SUPARCO> ;
+    sl:procuredByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/site/XSC> a owl:NamedIndividual,
+        sl:LaunchSite ;
+    rdfs:label "Xichang Satellite Launch Center" ;
+    geo1:lat 28.25 ;
+    geo1:long 102.03 ;
+    sl:locatedIn <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-044A> a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BD> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ) ] ;
+            owl:onProperty sl:hasLaunchingState ],
+        owl:NamedIndividual,
+        sl:Satellite ;
+    rdfs:label "Bangabandhu-1" ;
+    sl:cosparID "2018-044A" ;
+    sl:hasInternationalDesignator <https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2018-044A> ;
+    sl:isInOrbit true ;
+    sl:launchedByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:launchedFromFacilityOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:launchedFromTerritoryOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:launchedOn <https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2018-044> ;
+    sl:objectName "Bangabandhu-1" ;
+    sl:ownedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/org/BSCL> ;
+    sl:procuredByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BD> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BD> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Bangladesh"@en ;
+    schema1:identifier "BD" ;
+    owl:sameAs dbr:Bangladesh,
+        wd:Q902 ;
+    sl:liabilityStatus sl:NoAction .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IN> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "India"@en ;
+    schema1:identifier "IN" ;
+    owl:sameAs dbr:India,
+        wd:Q668 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/org/SUPARCO> a owl:NamedIndividual,
+        sl:SpaceAgency ;
+    rdfs:label "SUPARCO" ;
+    sl:belongsToState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Kazakhstan"@en ;
+    schema1:identifier "KZ" ;
+    owl:sameAs dbr:Kazakhstan,
+        wd:Q232 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ) ] ;
+            owl:onProperty sl:hasLaunchingState ],
+        owl:NamedIndividual,
+        sl:Satellite ;
+    rdfs:label "Badr-B" ;
+    sl:cosparID "2001-056C" ;
+    sl:hasInternationalDesignator <https://syeda-khadija-hassan.github.io/spaceliablity/id/identifier/2001-056C> ;
+    sl:isInOrbit true ;
+    sl:launchedByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
+    sl:launchedFromFacilityOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> ;
+    sl:launchedFromTerritoryOf <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> ;
+    sl:launchedOn <https://syeda-khadija-hassan.github.io/spaceliablity/id/launch/2001-056> ;
+    sl:objectName "Badr-B" ;
+    sl:ownedBy <https://syeda-khadija-hassan.github.io/spaceliablity/id/org/SUPARCO> ;
+    sl:procuredByState <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Russia"@en ;
+    schema1:identifier "RU" ;
+    owl:sameAs dbr:Russia,
+        wd:Q159 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "United States"@en ;
+    schema1:identifier "US" ;
+    owl:sameAs dbr:United_States,
+        wd:Q30 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "Pakistan"@en ;
+    schema1:identifier "PK" ;
+    owl:sameAs dbr:Pakistan,
+        wd:Q843 ;
+    sl:liabilityStatus sl:Ratified .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> a owl:NamedIndividual,
+        sl:State ;
+    rdfs:label "China"@en ;
+    schema1:identifier "CN" ;
+    owl:sameAs dbr:China,
+        wd:Q148 ;
+    sl:liabilityStatus sl:Ratified .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-044A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-044A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BD> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-044A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-044A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BD> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BT> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/FR> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IL> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IR> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IT> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/JP> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KP> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KR> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/LK> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/NP> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/NZ> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/UA> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ) .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:confidence "medium" .
+

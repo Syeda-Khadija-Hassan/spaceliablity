@@ -1,0 +1,140 @@
+cospar,name,our_vehicle,wikidata_vehicle,our_owner,wikidata_operator,vehicle_agrees,wikidata
+1975-033A,Aryabhata,Kosmos 11K65M,Kosmos-3M,ISRO,Indian Space Research Organisation,False,Q19706
+1979-051A,Bhaskara,Kosmos 11K65M,Kosmos-3M,ISRO,Indian Space Research Organisation,False,Q65515867
+1980-062A,Rohini RS-1,SLV-3,Satellite Launch Vehicle-3,ISRO,Indian Space Research Organisation,False,Q16320529
+1981-051A,Rohini RS-D-1,SLV-3,Satellite Launch Vehicle-3,ISRO,Indian Space Research Organisation,False,Q65516020
+1981-057B,Apple,Ariane 1,Ariane 1,ISRO,Indian Space Research Organisation,True,Q2248280
+1981-115A,Bhaskara 2,Kosmos 11K65M,Kosmos-3M,ISRO,Indian Space Research Organisation,False,Q25264
+1982-031A,Insat 1A,Delta 3910/PAM,Delta 3000,ISRO,Indian Space Research Organisation,False,Q13115907
+1983-033A,Rohini RS-D-2,SLV-3,Satellite Launch Vehicle-3,ISRO,Indian Space Research Organisation,False,Q65516044
+1983-089B,Insat 1B,Space Shuttle,Space Shuttle,ISRO,Indian Space Research Organisation,True,Q13115909
+1988-021A,IRS-1A,Vostok 8A92M,Vostok-2M,ISRO,Indian Space Research Organisation,False,Q14290935
+1988-063A,Insat 1C,Ariane 3,Ariane 3,ISRO,Indian Space Research Organisation,True,Q14174561
+1990-051A,Insat 1D,Delta 4925-8,Delta 4000,ISRO,Indian Space Research Organisation,False,Q14914744
+1990-059A,Badr,Chang Zheng 2E,Long March 2E,SUPA,Space and Upper Atmosphere Research Commission,False,Q23687
+1991-061A,IRS-1B,Vostok 8A92M,Vostok-2M,ISRO,Indian Space Research Organisation,False,Q14290893
+1992-028A,SROSS-C,ASLV,Augmented Satellite Launch Vehicle,ISRO,Indian Space Research Organisation,False,Q65561689
+1992-041A,Insat 2A,Ariane 44L,Ariane 44L,ISRO,Indian Space Research Organisation,True,Q13115903
+1993-048B,Insat 2B,Ariane 44L,Ariane 44L,ISRO,Indian Space Research Organisation,True,Q13115908
+1994-027A,SROSS-C2,ASLV,Augmented Satellite Launch Vehicle,ISRO,Indian Space Research Organisation,False,Q65561688
+1994-068A,IRS-P2,PSLV,Polar Satellite Launch Vehicle-G,ISRO,Indian Space Research Organisation,False,Q14291045
+1995-067B,Insat 2C,Ariane 44L,Ariane 44L,ISRO,Indian Space Research Organisation,True,Q14914818
+1995-072A,IRS-1C,Molniya 8K78M,Molniya-M,ISRO,Indian Space Research Organisation,False,Q14174557
+1996-017A,IRS-P3,PSLV,Polar Satellite Launch Vehicle-G,ISRO,Indian Space Research Organisation,False,Q14291137
+1997-027B,Insat 2D,Ariane 44L,Ariane 44L,ISRO,Indian Space Research Organisation,True,Q14914820
+1997-057A,IRS-1D,PSLV,Polar Satellite Launch Vehicle-G,ISRO,Indian Space Research Organisation,False,Q5973578
+1999-016A,Insat 2E,Ariane 42P,Ariane 42P,ISRO,Indian Space Research Organisation,True,Q5972401
+1999-029C,Oceansat,PSLV,Polar Satellite Launch Vehicle,ISRO,Indian Space Research Organisation,False,Q7076238
+2000-016B,Insat 3B,Ariane 5G,Ariane 5G,ISRO,Indian Space Research Organisation,True,Q13115915
+2001-015A,GSAT-1,GSLV Mk I,Geosynchronous Satellite Launch Vehicle Mark I,ISRO,Indian Space Research Organisation,False,Q5514533
+2001-049A,TES,PSLV,Polar Satellite Launch Vehicle,ISRO,Indian Space Research Organisation,False,Q7692568
+2001-056C,Badr B,Zenit-2,Zenit-2,SUPA,Space and Upper Atmosphere Research Commission,True,Q23697
+2002-002A,Insat 3C,Ariane 42L,Ariane 42L,ISRO,Indian Space Research Organisation,True,Q5972405
+2002-043A,KALPANA-1,PSLV,Polar Satellite Launch Vehicle-G,ISRO,Indian Space Research Organisation,False,Q51518
+2003-013A,Insat 3A,Ariane 5G,Ariane 5G,ISRO,Indian Space Research Organisation,True,Q1536999
+2003-018A,GSAT-2,GSLV Mk I,Geosynchronous Satellite Launch Vehicle Mark I,ISRO,Indian Space Research Organisation,False,Q5514535
+2003-043E,Insat 3E,Ariane 5G,Ariane 5G,ISRO,Indian Space Research Organisation,True,Q5972415
+2003-046A,Resourcesat,PSLV,Polar Satellite Launch Vehicle-G,ISRO,Indian Space Research Organisation,False,Q3415149
+2004-036A,EDUSAT,GSLV Mk I,Geosynchronous Satellite Launch Vehicle Mark I,ISRO,Indian Space Research Organisation,False,Q616738
+2005-017A,Cartosat-1,PSLV,Polar Satellite Launch Vehicle-G,ISRO,Indian Space Research Organisation,False,Q2940667
+2005-017B,VUSat-OSCAR-52,PSLV,Polar Satellite Launch Vehicle,AMVU,,False,Q2724062
+2005-049A,Insat 4A,Ariane 5GS,Ariane 5GS,ISRO,Indian Space Research Organisation,True,Q1664373
+2007-001B,Cartosat-2,PSLV,Polar Satellite Launch Vehicle-G,ISRO,Indian Space Research Organisation,False,Q1046007
+2007-001C,SRE-1,PSLV,Polar Satellite Launch Vehicle,ISRO,Indian Space Research Organisation,False,Q3057342
+2007-007A,Insat 4B,Ariane 5ECA,Ariane 5 ECA,ISRO,Indian Space Research Organisation,True,Q14559263
+2007-037A,Insat 4CR,GSLV Mk I,Geosynchronous Satellite Launch Vehicle Mark I,ISRO,Indian Space Research Organisation,False,Q5972412
+2008-021A,Cartosat 2A,PSLV,Polar Satellite Launch Vehicle-CA,ISRO,Indian Space Research Organisation,False,Q844892
+2008-021D,IMS-1,PSLV,Polar Satellite Launch Vehicle,ISRO,Indian Space Research Organisation,False,Q5972096
+2008-052A,Chandrayaan-1,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q49011
+2009-019A,RISAT-2,PSLV,Polar Satellite Launch Vehicle-CA,ISRO,Indian Air Force; Indian Space Research Organisation,False,Q1549353
+2009-019B,Anusat,PSLV,Polar Satellite Launch Vehicle,ANNAU/ISRO,Anna University,False,Q14984
+2009-051A,Oceansat-2,PSLV,Polar Satellite Launch Vehicle-CA,ISRO,Indian Space Research Organisation,False,Q1552666
+2010-035A,Cartosat 2B,PSLV,Polar Satellite Launch Vehicle-CA,ISRO,Indian Space Research Organisation,False,Q1148147
+2010-035B,Studsat,PSLV,Polar Satellite Launch Vehicle,NMIT,,False,Q7627517
+2011-015A,Resourcesat-2,PSLV,Polar Satellite Launch Vehicle-G,ISRO,Indian Space Research Organisation,False,Q2145867
+2011-015B,Youthsat,PSLV,Polar Satellite Launch Vehicle-G,ISRO,Indian Space Research Organisation,False,Q8059374
+2011-022A,GSAT-8,Ariane 5ECA,Ariane 5 ECA,ISRO,Indian Space Research Organisation,True,Q3278428
+2011-034A,GSAT-12,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q1486864
+2011-042A,Paksat 1R,Chang Zheng 3B,Long March 3B,SUPA,Space and Upper Atmosphere Research Commission,False,Q1110539
+2011-058A,Megha-Tropiques,PSLV,Polar Satellite Launch Vehicle-CA,ISRO/CNES,Indian Space Research Organisation,False,Q1493326
+2011-058B,Jugnu,PSLV,Polar Satellite Launch Vehicle,IITK,Indian Institute of Technology Kanpur,False,Q3595879
+2011-058D,SRMSAT,PSLV,Polar Satellite Launch Vehicle,SRMU,SRM Institute of Science and Technology,False,Q7392839
+2012-017A,RISAT-1,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q2633139
+2012-051B,GSAT-10,Ariane 5ECA,Ariane 5 ECA,ISRO,,True,Q374366
+2013-009A,SARAL,PSLV,Polar Satellite Launch Vehicle-CA,ISRO/CNES,Indian Space Research Organisation,False,Q6169551
+2013-034A,IRNSS-R1A,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q113187
+2013-038B,Insat 3D,Ariane 5ECA,Ariane 5 ECA,ISRO,Indian Space Research Organisation,True,Q5972407
+2013-044B,GSAT-7,Ariane 5ECA,Ariane 5 ECA,INAVC/ISRO,Indian Space Research Organisation,True,Q13112185
+2013-060A,Mars Orbiter Mission,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q2156739
+2013-066S,ICUBE-1,Dnepr,Dnepr,ISTPK,Institute of Space Technology,True,Q15490787
+2014-001A,GSAT-14,GSLV Mk II,Geosynchronous Satellite Launch Vehicle Mark II,ISRO,Indian Space Research Organisation,False,Q14554285
+2014-017A,IRNSS-R1B,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q16012990
+2014-061A,IRNSS-R1C,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q15694179
+2014-078A,GSAT-16,Ariane 5ECA,Ariane 5 ECA,ISRO,Indian Space Research Organisation,True,Q17019715
+2015-018A,IRNSS-R1D,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q15694173
+2015-041A,GSAT-6,GSLV Mk II,Geosynchronous Satellite Launch Vehicle Mark II,ISRO,Indian Space Research Organisation,False,Q5972416
+2015-052A,ASTROSAT,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q298058
+2015-065A,GSAT-15,Ariane 5ECA,Ariane 5 ECA,ISRO,Indian Space Research Organisation,True,Q17019699
+2016-003A,IRNSS-R1E,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q15694170
+2016-015A,IRNSS-R1F,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q19701015
+2016-027A,IRNSS-R1G,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q19698208
+2016-040A,Cartosat-2 Series Satellite,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q24820155
+2016-040B,Sathyabamasat,PSLV-XL,Polar Satellite Launch Vehicle-XL,SATHYA,,False,Q28173112
+2016-040J,Swayam,PSLV-XL,Polar Satellite Launch Vehicle-XL,COEP,,False,Q19898552
+2016-054A,Insat 3DR,GSLV Mk II,Geosynchronous Satellite Launch Vehicle Mark II,ISRO,Indian Space Research Organisation,False,Q18464358
+2016-059A,Pratham,PSLV,Polar Satellite Launch Vehicle,IITB,Indian Institute of Technology Bombay,False,Q3401398
+2016-059B,PISAT,PSLV,Polar Satellite Launch Vehicle,PESU,,False,Q28170103
+2016-059H,ScatSat,PSLV,Polar Satellite Launch Vehicle,ISRO,Indian Space Research Organisation,False,Q22908533
+2016-060A,GSAT-18,Ariane 5ECA,Ariane 5 ECA,ISRO,Indian National Satellite System,True,Q20055945
+2016-074A,Resourcesat-2A,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q27976215
+2017-008A,Cartosat-2 Series Satellite,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q28790233
+2017-024A,South Asia Satellite,GSLV Mk II,Geosynchronous Satellite Launch Vehicle Mark II,ISRO,Indian Space Research Organisation,False,Q5514536
+2017-031A,GSAT-19E,GSLV Mk III,Launch Vehicle Mark III,ISRO,Indian Space Research Organisation,False,Q18480140
+2017-036C,Cartosat-2 Series Satellite,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,,False,Q28170006
+2017-040B,GSAT-17,Ariane 5ECA,Ariane 5 ECA,ISRO,Indian National Satellite System,True,Q18480132
+1998-067MX,BRAC ONNESHA,Falcon 9,Falcon 9,BRAC,,True,Q35846708
+2017-051A,IRNSS-R1H,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q25428043
+2018-004A,Cartosat-2 Series Satellite,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,,False,Q48733702
+2018-004T,Microsat-TD,PSLV-XL,Polar Satellite Launch Vehicle-XL,DRDO/ISRO,Indian Space Research Organisation,False,Q48734064
+2018-027A,GSAT-6A,GSLV Mk II,Geosynchronous Satellite Launch Vehicle Mark II,ISRO,Indian Space Research Organisation,False,Q18480158
+2018-035A,IRNSS-R1I,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q25428047
+2018-044A,Bangabandhu 1,Falcon 9,Falcon 9 Block 5,BCSCL,Thales Alenia Space,True,Q4855000
+2018-056A,PakTES-1a,Chang Zheng 2C,Long March 2C,SUPA,,False,Q55628381
+2018-056B,PRSS-1,Chang Zheng 2C,Long March 2C,SUPA,Space and Upper Atmosphere Research Commission,False,Q7125689
+1998-067PF,Bhutan-1,Falcon 9,Falcon 9,BTDITT,,True,Q55392229
+2018-089A,GSAT-29,GSLV Mk III,Launch Vehicle Mark III,ISRO,Indian Space Research Organisation,False,Q43449537
+2018-096A,HySIS,PSLV,Polar Satellite Launch Vehicle-CA,ISRO,Indian Space Research Organisation,False,Q59284044
+2018-099T,Vusat-OSCAR-96,Falcon 9,Falcon 9 Block 5,EXSEED,Technical University of Munich,True,Q60847603
+2018-100B,GSAT-11,Ariane 5ECA,Ariane 5 ECA,ISRO,Indian Space Research Organisation,True,Q5514534
+2018-105A,GSAT-7A,GSLV Mk II,Geosynchronous Satellite Launch Vehicle Mark II,INAF/ISRO,Indian Space Research Organisation,False,Q18922584
+2019-006A,Microsat-R,PSLV-DL,Polar Satellite Launch Vehicle-DL,DRDO,Defence Research and Development Organisation,False,Q60990709
+2019-007B,GSAT-31,Ariane 5ECA,Ariane 5 ECA,ISRO,,True,Q61669449
+2019-018A,EMISAT,PSLV-QL,Polar Satellite Launch Vehicle-QL,ISRO,Indian Space Research Organisation,False,Q62566258
+2019-028A,RISAT-2B,PSLV,Polar Satellite Launch Vehicle-CA,ISRO,Indian Space Research Organisation,False,Q65560084
+1998-067QE,Raavana-1,Antares 230,Antares,ACCIMT,,True,Q63226666
+2019-042A,Chandrayaan-2,LVM3,Launch Vehicle Mark III,ISRO,Indian Space Research Organisation,False,Q325065
+2019-081A,Cartosat-3,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,,False,Q2940663
+2019-089F,RISAT-2BR1,PSLV-QL,Polar Satellite Launch Vehicle-QL,ISRO,,False,Q83280522
+2020-005A,GSAT-30,Ariane 5ECA+,Ariane 5 ECA,ISRO,,True,Q83515716
+2020-081A,EOS-01,PSLV-DL,Polar Satellite Launch Vehicle-DL,ISRO,,False,Q101245802
+2020-099A,CMS 1,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,,False,Q20055946
+2022-013A,EOS-04,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q22908333
+2022-067A,GSAT-24,Ariane 5ECA+,Ariane 5 ECA,New Space India Ltd,NewSpace India Limited,True,Q110516908
+2022-072E,POEM,PSLV,Polar Satellite Launch Vehicle,ISRO,,False,Q124079088
+2022-158A,EOS-06,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,,False,Q123509389
+2023-019A,EOS-07,SSLV,Small Satellite Launch Vehicle,ISRO,Indian Space Research Organisation,False,Q116739232
+2023-019B,AzaadiSAT-2,SSLV,Small Satellite Launch Vehicle,SKI,Space Kidz India,False,Q116739389
+2023-057A,POEM-2,PSLV,Polar Satellite Launch Vehicle,ISRO,,False,Q124079091
+2023-076A,NVS-01,GSLV Mk II,Geosynchronous Satellite Launch Vehicle Mark II,ISRO,Indian Space Research Organisation,False,Q25428049
+2023-098A,Chandrayaan-3,LVM3,Launch Vehicle Mark III,ISRO,Indian Space Research Organisation,False,Q121655583
+2023-132A,Aditya-L1,PSLV-XL,Polar Satellite Launch Vehicle-XL,ISRO,Indian Space Research Organisation,False,Q2824476
+2024-001A,XPoSAT,PSLV-DL,Polar Satellite Launch Vehicle-DL,ISRO,,False,Q63992302
+2024-001B,POEM-3,PSLV-DL,Polar Satellite Launch Vehicle-DL,ISRO,,False,Q124079092
+2024-033A,Insat 3DS,GSLV Mk II,Geosynchronous Satellite Launch Vehicle Mark II,ISRO,,False,Q18464365
+2024-066A,TSAT-1A,Falcon 9,Falcon 9 Block 5,TASL,Agency for Defense Development,True,Q125399843
+2024-083C,ICUBE-Q,Chang Zheng 5,Long March 5,ISTPK/SJTU,Institute of Space Technology,False,Q125759425
+2024-147A,EOS-08,SSLV,Small Satellite Launch Vehicle,ISRO,Indian Space Research Organisation,False,Q130442030
+2024-214A,GSAT-20,Falcon 9,Falcon 9 Block 5,New Space India Ltd,NewSpace India Limited,True,Q18480143
+2025-020A,NVS-02,GSLV Mk II,Geosynchronous Satellite Launch Vehicle Mark II,ISRO,Indian Space Research Organisation,False,Q25428050
+2025-163A,NISAR,GSLV Mk II,Geosynchronous Satellite Launch Vehicle Mark II,ISRO/JPL,Indian Space Research Organisation; Jet Propulsion Laboratory,False,Q18128754
+2025-249B,CMS-03,LVM3,Launch Vehicle Mark III,ISRO,Indian Space Research Organisation,False,Q85762427

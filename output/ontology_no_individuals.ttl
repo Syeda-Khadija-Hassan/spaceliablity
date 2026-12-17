@@ -1,0 +1,465 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geo1: <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sl: <https://syeda-khadija-hassan.github.io/spaceliablity/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dct:description a owl:AnnotationProperty .
+
+dct:license a owl:AnnotationProperty .
+
+dct:source a owl:AnnotationProperty .
+
+dct:title a owl:AnnotationProperty .
+
+schema1:identifier a owl:DatatypeProperty .
+
+geo1:lat a owl:DatatypeProperty .
+
+geo1:long a owl:DatatypeProperty .
+
+skos:definition a owl:AnnotationProperty .
+
+<https://syeda-khadija-hassan.github.io/spaceliablity/ontology> a owl:Ontology ;
+    dct:description "Models launching States, treaty status and potential liability under the 1972 Liability Convention. Academic prototype, no legal advice."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Space Liability Ontology (1972 Liability Convention)"@en .
+
+sl:ClaimableLaunchingState a owl:Class ;
+    rdfs:label "Claimable Launching State"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:LaunchingState sl:LiabilityConventionParty ) ] ;
+    skos:definition "A launching State that is also a Convention party."@en .
+
+sl:CommunicationSatellite a owl:Class ;
+    rdfs:label "Communication Satellite"@en ;
+    rdfs:subClassOf sl:Satellite ;
+    skos:definition "Satellite used for communications."@en .
+
+sl:Company a owl:Class ;
+    rdfs:label "Company"@en ;
+    rdfs:subClassOf sl:Organisation ;
+    skos:definition "A commercial company."@en .
+
+sl:EarthObservationSatellite a owl:Class ;
+    rdfs:label "Earth Observation Satellite"@en ;
+    rdfs:subClassOf sl:Satellite ;
+    skos:definition "Satellite used for Earth observation / remote sensing."@en .
+
+sl:EarthSideDamage a owl:Class ;
+    rdfs:label "Earth Side Damage"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue sl:Absolute ;
+            owl:onProperty sl:hasLiabilityType ] ;
+    owl:disjointWith sl:InSpaceDamage ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( sl:SurfaceDamage sl:AircraftDamage ) ] ;
+    skos:definition "Damage on the Earth's surface or to aircraft in flight (Art. II)."@en .
+
+sl:FacilityState a owl:Class ;
+    rdfs:label "Facility State"@en ;
+    rdfs:subClassOf sl:LaunchingState ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:State [ a owl:Restriction ;
+                        owl:onProperty [ owl:inverseOf sl:launchedFromFacilityOf ] ;
+                        owl:someValuesFrom sl:SpaceObject ] ) ] ;
+    skos:definition "A State from whose facility the launch is made (Art. I(b)(ii))."@en .
+
+sl:FullyCoveredObject a owl:Class ;
+    rdfs:label "Fully Covered Object"@en ;
+    rdfs:subClassOf sl:SpaceObject ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:SpaceObject [ a owl:Restriction ;
+                        owl:allValuesFrom sl:LiabilityConventionParty ;
+                        owl:onProperty sl:hasLaunchingState ] ) ] ;
+    skos:definition "A space object whose launching States are all Convention parties."@en .
+
+sl:JointlyLiableObject a owl:Class ;
+    rdfs:label "Jointly Liable Object"@en ;
+    rdfs:subClassOf sl:SpaceObject ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:SpaceObject [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                        owl:onClass sl:State ;
+                        owl:onProperty sl:hasLaunchingState ] ) ] ;
+    skos:definition "A space object with two or more launching States (Art. V: joint and several liability)."@en .
+
+sl:LaunchingOperatorState a owl:Class ;
+    rdfs:label "Launching Operator State"@en ;
+    rdfs:subClassOf sl:LaunchingState ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:State [ a owl:Restriction ;
+                        owl:onProperty [ owl:inverseOf sl:launchedByState ] ;
+                        owl:someValuesFrom sl:SpaceObject ] ) ] ;
+    skos:definition "A State that launches the object (Art. I(a)(i))."@en .
+
+sl:LowOrbitObject a owl:Class ;
+    rdfs:label "Low Orbit Object"@en ;
+    rdfs:subClassOf sl:SpaceObject ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:SpaceObject [ a owl:Restriction ;
+                        owl:onProperty sl:apogeeKm ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:decimal ;
+                                owl:withRestrictions ( [ xsd:maxInclusive 2000.0 ] ) ] ] ) ] ;
+    skos:definition "A space object whose apogee is <= 2000 km."@en .
+
+sl:LunarSpacecraft a owl:Class ;
+    rdfs:label "Lunar Spacecraft"@en ;
+    rdfs:subClassOf sl:SpaceObject ;
+    skos:definition "Spacecraft operating at or around the Moon."@en .
+
+sl:NavigationSatellite a owl:Class ;
+    rdfs:label "Navigation Satellite"@en ;
+    rdfs:subClassOf sl:Satellite ;
+    skos:definition "Satellite used for navigation."@en .
+
+sl:ProcuringState a owl:Class ;
+    rdfs:label "Procuring State"@en ;
+    rdfs:subClassOf sl:LaunchingState ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:State [ a owl:Restriction ;
+                        owl:onProperty [ owl:inverseOf sl:procuredByState ] ;
+                        owl:someValuesFrom sl:SpaceObject ] ) ] ;
+    skos:definition "A State that procures the launch (Art. I(a)(ii))."@en .
+
+sl:SpaceAgency a owl:Class ;
+    rdfs:label "Space Agency"@en ;
+    rdfs:subClassOf sl:Organisation ;
+    skos:definition "A governmental space agency."@en .
+
+sl:TechnologySatellite a owl:Class ;
+    rdfs:label "Technology Satellite"@en ;
+    rdfs:subClassOf sl:Satellite ;
+    skos:definition "Technology-demonstration or experimental satellite."@en .
+
+sl:TerritoryState a owl:Class ;
+    rdfs:label "Territory State"@en ;
+    rdfs:subClassOf sl:LaunchingState ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:State [ a owl:Restriction ;
+                        owl:onProperty [ owl:inverseOf sl:launchedFromTerritoryOf ] ;
+                        owl:someValuesFrom sl:SpaceObject ] ) ] ;
+    skos:definition "A State from whose territory the launch is made (Art. I(b)(i))."@en .
+
+sl:University a owl:Class ;
+    rdfs:label "University"@en ;
+    rdfs:subClassOf sl:Organisation ;
+    skos:definition "A university or academic institution."@en .
+
+sl:belongsToState a owl:ObjectProperty ;
+    rdfs:label "belongsToState"@en ;
+    rdfs:domain sl:Organisation ;
+    rdfs:range sl:State .
+
+sl:causedBy a owl:ObjectProperty ;
+    rdfs:label "causedBy"@en ;
+    rdfs:domain sl:DamageEvent ;
+    rdfs:range sl:SpaceObject .
+
+sl:conditionallyLiableFor a owl:ObjectProperty ;
+    rdfs:label "conditionallyLiableFor"@en ;
+    rdfs:comment "Inferred for Art. III: liable only if fault is proved."@en ;
+    rdfs:domain sl:State ;
+    rdfs:range sl:DamageEvent .
+
+sl:confidence a owl:AnnotationProperty ;
+    rdfs:label "confidence"@en .
+
+sl:cosparID a owl:DatatypeProperty ;
+    rdfs:label "cosparID"@en ;
+    rdfs:range xsd:string .
+
+sl:damageDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "damageDate"@en ;
+    rdfs:domain sl:DamageEvent ;
+    rdfs:range xsd:dateTime .
+
+sl:deploys a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "deploys"@en ;
+    rdfs:domain sl:Launch ;
+    rdfs:range sl:SpaceObject ;
+    owl:inverseOf sl:launchedOn .
+
+sl:fromSite a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "fromSite"@en ;
+    rdfs:domain sl:Launch ;
+    rdfs:range sl:LaunchSite .
+
+sl:harmsNationalOf a owl:ObjectProperty ;
+    rdfs:label "harmsNationalOf"@en ;
+    rdfs:domain sl:DamageEvent ;
+    rdfs:range sl:State .
+
+sl:hasInternationalDesignator a owl:InverseFunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "hasInternationalDesignator"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range sl:Identifier .
+
+sl:inclinationDeg a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "inclinationDeg"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range xsd:decimal .
+
+sl:isInOrbit a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "isInOrbit"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range xsd:boolean .
+
+sl:launchDate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "launchDate"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range xsd:dateTime .
+
+sl:locatedIn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "locatedIn"@en ;
+    rdfs:domain sl:LaunchSite ;
+    rdfs:range sl:State .
+
+sl:massKg a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "massKg"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range xsd:decimal .
+
+sl:noradID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "noradID"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range xsd:string .
+
+sl:objectName a owl:DatatypeProperty ;
+    rdfs:label "objectName"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range xsd:string .
+
+sl:ownedBy a owl:ObjectProperty ;
+    rdfs:label "ownedBy"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range sl:Organisation .
+
+sl:perigeeKm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "perigeeKm"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range xsd:decimal .
+
+sl:potentiallyLiableFor a owl:ObjectProperty ;
+    rdfs:label "potentiallyLiableFor"@en ;
+    rdfs:comment "Inferred by the Art. II/VII rule."@en ;
+    rdfs:domain sl:State ;
+    rdfs:range sl:DamageEvent .
+
+sl:unRegistrationDoc a owl:DatatypeProperty ;
+    rdfs:label "unRegistrationDoc"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range xsd:string .
+
+sl:usesVehicle a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "usesVehicle"@en ;
+    rdfs:domain sl:Launch ;
+    rdfs:range sl:LaunchVehicle .
+
+sl:victimExcludedUnderArticleVIIb a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "victimExcludedUnderArticleVIIb"@en ;
+    rdfs:comment "true if the victim is a foreign national taking part in the operation or invited to the launch/recovery area (Art. VII(b)). Must be stated explicitly (open world)."@en ;
+    rdfs:domain sl:DamageEvent ;
+    rdfs:range xsd:boolean .
+
+schema1:Country a owl:Class .
+
+schema1:Place a owl:Class .
+
+foaf:Organization a owl:Class .
+
+sl:AircraftDamage a owl:Class ;
+    rdfs:label "Aircraft Damage"@en ;
+    rdfs:subClassOf sl:DamageEvent ;
+    skos:definition "Damage caused to aircraft in flight."@en .
+
+sl:Identifier a owl:Class ;
+    rdfs:label "Identifier"@en ;
+    skos:definition "An international designator (COSPAR ID)."@en .
+
+sl:InSpaceDamage a owl:Class ;
+    rdfs:label "In Space Damage"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue sl:FaultBased ;
+            owl:onProperty sl:hasLiabilityType ],
+        sl:DamageEvent ;
+    skos:definition "Damage caused elsewhere than on the Earth's surface, e.g. in orbit (Art. III)."@en .
+
+sl:LaunchVehicle a owl:Class ;
+    rdfs:label "Launch Vehicle"@en ;
+    skos:definition "A rocket type used for a launch."@en .
+
+sl:NonPartyState a owl:Class ;
+    rdfs:label "Non Party State"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:State [ a owl:Class ;
+                        owl:complementOf sl:LiabilityConventionParty ] ) ] ;
+    skos:definition "A State that is not a party to the Liability Convention."@en .
+
+sl:SurfaceDamage a owl:Class ;
+    rdfs:label "Surface Damage"@en ;
+    rdfs:subClassOf sl:DamageEvent ;
+    skos:definition "Damage caused on the surface of the Earth."@en .
+
+sl:apogeeKm a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "apogeeKm"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range xsd:decimal .
+
+sl:launchedByState a owl:ObjectProperty ;
+    rdfs:label "launchedByState"@en ;
+    rdfs:comment "Art. I(a)(i)"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range sl:State ;
+    rdfs:subPropertyOf sl:hasLaunchingState .
+
+sl:launchedFromFacilityOf a owl:ObjectProperty ;
+    rdfs:label "launchedFromFacilityOf"@en ;
+    rdfs:comment "Art. I(b)(ii)"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range sl:State ;
+    rdfs:subPropertyOf sl:hasLaunchingState .
+
+sl:launchedFromTerritoryOf a owl:ObjectProperty ;
+    rdfs:label "launchedFromTerritoryOf"@en ;
+    rdfs:comment "Art. I(b)(i)"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range sl:State ;
+    rdfs:subPropertyOf sl:hasLaunchingState .
+
+sl:launchedOn a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "launchedOn"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range sl:Launch .
+
+sl:liabilityStatus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "liabilityStatus"@en ;
+    rdfs:domain sl:State ;
+    rdfs:range sl:TreatyStatus .
+
+sl:procuredByState a owl:ObjectProperty ;
+    rdfs:label "procuredByState"@en ;
+    rdfs:comment "Art. I(a)(ii)"@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range sl:State ;
+    rdfs:subPropertyOf sl:hasLaunchingState .
+
+sl:DeclarationAccepted a owl:NamedIndividual,
+        sl:TreatyStatus .
+
+sl:LaunchSite a owl:Class ;
+    rdfs:label "Launch Site"@en ;
+    rdfs:subClassOf schema1:Place ;
+    skos:definition "A place from which launches are made."@en .
+
+sl:NoAction a owl:NamedIndividual,
+        sl:TreatyStatus .
+
+sl:SignedOnly a owl:NamedIndividual,
+        sl:TreatyStatus .
+
+sl:hasLiabilityType a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "hasLiabilityType"@en ;
+    rdfs:domain sl:DamageEvent ;
+    rdfs:range sl:LiabilityType .
+
+sl:Absolute a owl:NamedIndividual,
+        sl:LiabilityType .
+
+sl:FaultBased a owl:NamedIndividual,
+        sl:LiabilityType .
+
+sl:LiabilityConventionParty a owl:Class ;
+    rdfs:label "Liability Convention Party"@en ;
+    owl:disjointWith sl:NonPartyState ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:State [ a owl:Restriction ;
+                        owl:hasValue sl:Ratified ;
+                        owl:onProperty sl:liabilityStatus ] ) ] ;
+    skos:definition "A State that has ratified the Liability Convention."@en .
+
+sl:LiabilityType a owl:Class ;
+    rdfs:label "Liability Type"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sl:Absolute sl:FaultBased ) ] ;
+    skos:definition "Absolute or fault-based liability (enumeration)."@en .
+
+sl:Ratified a owl:NamedIndividual,
+        sl:TreatyStatus .
+
+sl:Launch a owl:Class ;
+    rdfs:label "Launch"@en ;
+    skos:definition "A launch event that places one or more space objects into space."@en .
+
+sl:Satellite a owl:Class ;
+    rdfs:label "Satellite"@en ;
+    rdfs:subClassOf sl:SpaceObject ;
+    skos:definition "A man-made object orbiting a celestial body."@en .
+
+sl:LaunchingState a owl:Class ;
+    rdfs:label "Launching State"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( sl:State [ a owl:Restriction ;
+                        owl:onProperty [ owl:inverseOf sl:hasLaunchingState ] ;
+                        owl:someValuesFrom sl:SpaceObject ] ) ] ;
+    skos:definition "A State that is a launching State (Art. I) of at least one space object. Role is relative to an object."@en .
+
+sl:Organisation a owl:Class ;
+    rdfs:label "Organisation"@en ;
+    rdfs:subClassOf foaf:Organization ;
+    skos:definition "An owner/operator organisation."@en .
+
+sl:TreatyStatus a owl:Class ;
+    rdfs:label "Treaty Status"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( sl:Ratified sl:SignedOnly sl:DeclarationAccepted sl:NoAction ) ] ;
+    skos:definition "Status of a State under the Liability Convention (enumeration)."@en .
+
+sl:hasLaunchingState a owl:ObjectProperty ;
+    rdfs:label "hasLaunchingState"@en ;
+    rdfs:comment "Parent of the four Article I grounds."@en ;
+    rdfs:domain sl:SpaceObject ;
+    rdfs:range sl:State .
+
+sl:DamageEvent a owl:Class ;
+    rdfs:label "Damage Event"@en ;
+    skos:definition "An event in which a space object causes damage."@en .
+
+sl:State a owl:Class ;
+    rdfs:label "State"@en ;
+    rdfs:subClassOf schema1:Country ;
+    skos:definition "A sovereign State (also a schema:Country)."@en .
+
+sl:SpaceObject a owl:Class ;
+    rdfs:label "Space Object"@en ;
+    skos:definition "An object launched into outer space (Art. I(d) of the Convention includes component parts, launch vehicle and parts thereof)."@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( sl:Absolute sl:FaultBased ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( sl:Ratified sl:SignedOnly sl:DeclarationAccepted sl:NoAction ) .
+

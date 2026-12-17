@@ -1,0 +1,797 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dct="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+   xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+>
+  <rdf:Description rdf:nodeID="N320f049e6fe04fda9706f20591a94c30">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdf:rest rdf:nodeID="N15d65f35f3a9446b9506cfe988045619"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N9cfe3ab32500432a82e8e60538b90798">
+    <rdf:first rdf:nodeID="N62d1433e51aa41a4be2f80d44629b1aa"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Space Object</rdfs:label>
+    <skos:definition xml:lang="en">An object launched into outer space (Art. I(d) of the Convention includes component parts, launch vehicle and parts thereof).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchingState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Launching State</rdfs:label>
+    <skos:definition xml:lang="en">A State that is a launching State (Art. I) of at least one space object. Role is relative to an object.</skos:definition>
+    <owl:equivalentClass rdf:nodeID="N62021d4ebe4549e8a8894083d50d2fe2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LiabilityConventionParty">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Liability Convention Party</rdfs:label>
+    <skos:definition xml:lang="en">A State that has ratified the Liability Convention.</skos:definition>
+    <owl:disjointWith rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#NonPartyState"/>
+    <owl:equivalentClass rdf:nodeID="N1b598c52cc9847eb92805ec00476ee38"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#liabilityStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">liabilityStatus</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#TreatyStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N25c96cd4edc34028967a18697349fac8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="Ne71d3b23bc2e4891addd1d33e8d8a5f3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dct:title xml:lang="en">Space Liability Ontology (1972 Liability Convention)</dct:title>
+    <dct:description xml:lang="en">Models launching States, treaty status and potential liability under the 1972 Liability Convention. Academic prototype, no legal advice.</dct:description>
+    <dct:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncabbc41a5b7d44e4b739ff9bd156c644">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N174529a757944a938eae415e41042cf1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N61d5d25d3dd84267bcacfa3be62b9eea">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#FaultBased"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#FullyCoveredObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Fully Covered Object</rdfs:label>
+    <skos:definition xml:lang="en">A space object whose launching States are all Convention parties.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <owl:equivalentClass rdf:nodeID="Nc3dec04d162449ce9370a7f4a3aa2e01"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1b598c52cc9847eb92805ec00476ee38">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N320f049e6fe04fda9706f20591a94c30"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N11a2c622ef6a48c7bb35a05582a79c7e">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#apogeeKm"/>
+    <owl:someValuesFrom rdf:nodeID="N7d38f4a14f024a4f98f427ef1dcfdc45"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#isInOrbit">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">isInOrbit</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1f36721d330c4e0eb0b8b6244939e234">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLaunchingState"/>
+    <owl:allValuesFrom rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LiabilityConventionParty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#massKg">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">massKg</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#InSpaceDamage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">In Space Damage</rdfs:label>
+    <skos:definition xml:lang="en">Damage caused elsewhere than on the Earth's surface, e.g. in orbit (Art. III).</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent"/>
+    <rdfs:subClassOf rdf:nodeID="Ned32bbc4265d406e93ac7c0a600ffd45"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#inclinationDeg">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">inclinationDeg</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#victimExcludedUnderArticleVIIb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">victimExcludedUnderArticleVIIb</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:comment xml:lang="en">true if the victim is a foreign national taking part in the operation or invited to the launch/recovery area (Art. VII(b)). Must be stated explicitly (open world).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#EarthSideDamage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Earth Side Damage</rdfs:label>
+    <skos:definition xml:lang="en">Damage on the Earth's surface or to aircraft in flight (Art. II).</skos:definition>
+    <owl:disjointWith rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#InSpaceDamage"/>
+    <owl:equivalentClass rdf:nodeID="Ne1d4fd6134a04ad6ac2280e110a69bb0"/>
+    <rdfs:subClassOf rdf:nodeID="Nd1ab0de809fb4578921c6ecdc5d5f8da"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4d2dc9d72f8843afa50c99b0efd1d62b">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdf:rest rdf:nodeID="N933572ec02324911bc79ca0d18606bc1"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N843510ae27264732b4b641230a8a5820">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SignedOnly"/>
+    <rdf:rest rdf:nodeID="Ne820ad9022d3491dbcee9e72400c86b2"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLiabilityType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">hasLiabilityType</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LiabilityType"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DeclarationAccepted">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#TreatyStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb48e747da73540dbae6e179e869be110">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#NoAction"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#launchedOn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">launchedOn</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Launch"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8b39704b14bc4ab1ac835a15e4e8df33">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdf:rest rdf:nodeID="N884871e4c2b44dd08939a3fa07cd9140"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#potentiallyLiableFor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">potentiallyLiableFor</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent"/>
+    <rdfs:comment xml:lang="en">Inferred by the Art. II/VII rule.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#launchedByState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">launchedByState</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdfs:subPropertyOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLaunchingState"/>
+    <rdfs:comment xml:lang="en">Art. I(a)(i)</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7e3d465b221b43aaa7a5594e2e068ea7">
+    <rdf:first rdf:nodeID="Nccf5e0a338f3410786add81f8202e5f7"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N97436b754fdc45dd8b985207fb5eb686">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="Nf614d23f498746beb12664038c4fc99d"/>
+    <owl:someValuesFrom rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#cosparID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">cosparID</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nce136582b1df4fd1ae6b87e011b4c765">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SurfaceDamage"/>
+    <rdf:rest rdf:nodeID="Nafaf0e2ee5fe414ba1901d6026182ccc"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#FaultBased">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LiabilityType"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncaa01847f1af46b195ac0ca68f5477ce">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#NoAction"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Absolute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LiabilityType"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SurfaceDamage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Surface Damage</rdfs:label>
+    <skos:definition xml:lang="en">Damage caused on the surface of the Earth.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#ProcuringState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Procuring State</rdfs:label>
+    <skos:definition xml:lang="en">A State that procures the launch (Art. I(a)(ii)).</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchingState"/>
+    <owl:equivalentClass rdf:nodeID="N43f0fe68a0e547b09e7aaf3e1bd769b4"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#procuredByState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">procuredByState</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdfs:subPropertyOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLaunchingState"/>
+    <rdfs:comment xml:lang="en">Art. I(a)(ii)</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd1ab0de809fb4578921c6ecdc5d5f8da">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLiabilityType"/>
+    <owl:hasValue rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Absolute"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#University">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">University</rdfs:label>
+    <skos:definition xml:lang="en">A university or academic institution.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Organisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne820ad9022d3491dbcee9e72400c86b2">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DeclarationAccepted"/>
+    <rdf:rest rdf:nodeID="Ncaa01847f1af46b195ac0ca68f5477ce"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N884871e4c2b44dd08939a3fa07cd9140">
+    <rdf:first rdf:nodeID="N35e6e23254bc4998b5619ea0a14bc25b"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N66a8a148fd274b63ab71b6a1d27f3b92">
+    <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">2000</xsd:maxInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7d38f4a14f024a4f98f427ef1dcfdc45">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:withRestrictions rdf:nodeID="N1fd0a0acb04b47b9920fd67627d360fa"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2c93aa8c2ea24510be0c92dd98157e65">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N59dc6802de964847a4b22ed9e951473a"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#deploys">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+    <rdfs:label xml:lang="en">deploys</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Launch"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <owl:inverseOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#launchedOn"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Damage Event</rdfs:label>
+    <skos:definition xml:lang="en">An event in which a space object causes damage.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#apogeeKm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">apogeeKm</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N94ad341acdb14fe788bf98dc17b70f77">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdf:rest rdf:nodeID="Nec828dde9f9a4dc7a7142168d6e41aea"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#launchedFromTerritoryOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">launchedFromTerritoryOf</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdfs:subPropertyOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLaunchingState"/>
+    <rdfs:comment xml:lang="en">Art. I(b)(i)</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceAgency">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Space Agency</rdfs:label>
+    <skos:definition xml:lang="en">A governmental space agency.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Organisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#perigeeKm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">perigeeKm</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N089dcc770fa04b23a9bb16165d426306">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdf:rest rdf:nodeID="Ne49cd9925253403a92a1d6d8f809b06d"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N933572ec02324911bc79ca0d18606bc1">
+    <rdf:first rdf:nodeID="N3855856111d543a88f21c7b36e4f3f96"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#TechnologySatellite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Technology Satellite</rdfs:label>
+    <skos:definition xml:lang="en">Technology-demonstration or experimental satellite.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Satellite"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N62021d4ebe4549e8a8894083d50d2fe2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N3cf631cb27894ae5aabd24b3e48a3e7f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#ownedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">ownedBy</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Organisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#CommunicationSatellite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Communication Satellite</rdfs:label>
+    <skos:definition xml:lang="en">Satellite used for communications.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Satellite"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Company">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Company</rdfs:label>
+    <skos:definition xml:lang="en">A commercial company.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Organisation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#NonPartyState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Non Party State</rdfs:label>
+    <skos:definition xml:lang="en">A State that is not a party to the Liability Convention.</skos:definition>
+    <owl:equivalentClass rdf:nodeID="N5034c5593bfa4fcbaf0ca68e3f5602d8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LunarSpacecraft">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Lunar Spacecraft</rdfs:label>
+    <skos:definition xml:lang="en">Spacecraft operating at or around the Moon.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasInternationalDesignator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+    <rdfs:label xml:lang="en">hasInternationalDesignator</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Identifier"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLaunchingState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">hasLaunchingState</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdfs:comment xml:lang="en">Parent of the four Article I grounds.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#fromSite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">fromSite</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Launch"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchSite"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2003/01/geo/wgs84_pos#lat">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N49130a0f460440a5bdf655a4a0b3310a">
+    <owl:inverseOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLaunchingState"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nef2eca23a41949969c9805e7056904d6">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#FaultBased"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#TreatyStatus">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Treaty Status</rdfs:label>
+    <skos:definition xml:lang="en">Status of a State under the Liability Convention (enumeration).</skos:definition>
+    <owl:equivalentClass rdf:nodeID="N560bf551b10c41b082f235963839b9a5"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#usesVehicle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">usesVehicle</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Launch"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchVehicle"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4303f2715241480e807b748da808713f">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N4d2dc9d72f8843afa50c99b0efd1d62b"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LiabilityType">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Liability Type</rdfs:label>
+    <skos:definition xml:lang="en">Absolute or fault-based liability (enumeration).</skos:definition>
+    <owl:equivalentClass rdf:nodeID="N25c96cd4edc34028967a18697349fac8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf490a9c818dc42778b5a640d800a9bde">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Ratified"/>
+    <rdf:rest rdf:nodeID="Nbf720bb3bf9048b5ad3a6dcccc2ffdd8"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4226477a010949c9bdf67d56a61e4b31">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#liabilityStatus"/>
+    <owl:hasValue rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Ratified"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nafaf0e2ee5fe414ba1901d6026182ccc">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#AircraftDamage"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#launchDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">launchDate</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc3dec04d162449ce9370a7f4a3aa2e01">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nb4db7fc4195749369dcb6edfd8182aec"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#noradID">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">noradID</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nbf720bb3bf9048b5ad3a6dcccc2ffdd8">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SignedOnly"/>
+    <rdf:rest rdf:nodeID="Nc413c004855d4139be39b4c004ac71d8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Launch">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Launch</rdfs:label>
+    <skos:definition xml:lang="en">A launch event that places one or more space objects into space.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Satellite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Satellite</rdfs:label>
+    <skos:definition xml:lang="en">A man-made object orbiting a celestial body.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#JointlyLiableObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Jointly Liable Object</rdfs:label>
+    <skos:definition xml:lang="en">A space object with two or more launching States (Art. V: joint and several liability).</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <owl:equivalentClass rdf:nodeID="N3cc0d22c06774041a53e465b66ef02d2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N28e65c821b9f45d4abd55aa38216c6a2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="Nfbabdca3688845b9bb4bd0dc9407bad9"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N174529a757944a938eae415e41042cf1">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdf:rest rdf:nodeID="N37089572ec72400db2a85dd694e0934e"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncba3699ae83f497e927ff7383fd3df0b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N833d181bdbef446c884eb714d1bccc13"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://schema.org/identifier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nec828dde9f9a4dc7a7142168d6e41aea">
+    <rdf:first rdf:nodeID="N24c8a9dc374546cfa805a8790764cd58"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#damageDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">damageDate</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ned32bbc4265d406e93ac7c0a600ffd45">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLiabilityType"/>
+    <owl:hasValue rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#FaultBased"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N62d1433e51aa41a4be2f80d44629b1aa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLaunchingState"/>
+    <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+    <owl:onClass rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#locatedIn">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="en">locatedIn</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchSite"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#NoAction">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#TreatyStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc413c004855d4139be39b4c004ac71d8">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DeclarationAccepted"/>
+    <rdf:rest rdf:nodeID="Nb48e747da73540dbae6e179e869be110"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#NavigationSatellite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Navigation Satellite</rdfs:label>
+    <skos:definition xml:lang="en">Satellite used for navigation.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Satellite"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N5034c5593bfa4fcbaf0ca68e3f5602d8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N94ad341acdb14fe788bf98dc17b70f77"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#TerritoryState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Territory State</rdfs:label>
+    <skos:definition xml:lang="en">A State from whose territory the launch is made (Art. I(b)(i)).</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchingState"/>
+    <owl:equivalentClass rdf:nodeID="Na13968572d424bcd9ddc300d68c3ce7c"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#confidence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+    <rdfs:label xml:lang="en">confidence</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2004/02/skos/core#definition">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N241ae1bf1d5d460d888c45bfe04be962">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LiabilityConventionParty"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne71d3b23bc2e4891addd1d33e8d8a5f3">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Absolute"/>
+    <rdf:rest rdf:nodeID="N61d5d25d3dd84267bcacfa3be62b9eea"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#conditionallyLiableFor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">conditionallyLiableFor</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent"/>
+    <rdfs:comment xml:lang="en">Inferred for Art. III: liable only if fault is proved.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N35e6e23254bc4998b5619ea0a14bc25b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="N014b359e5ffe4b12a489c153a6c37e0a"/>
+    <owl:someValuesFrom rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#belongsToState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">belongsToState</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Organisation"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nccf5e0a338f3410786add81f8202e5f7">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="Nb4518328bc6a412b85921548ecc82b2d"/>
+    <owl:someValuesFrom rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3cf631cb27894ae5aabd24b3e48a3e7f">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdf:rest rdf:nodeID="Na68f4fd55f8d418cb3fc097619bf645c"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#launchedFromFacilityOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">launchedFromFacilityOf</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdfs:subPropertyOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#hasLaunchingState"/>
+    <rdfs:comment xml:lang="en">Art. I(b)(ii)</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchVehicle">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Launch Vehicle</rdfs:label>
+    <skos:definition xml:lang="en">A rocket type used for a launch.</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchSite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Launch Site</rdfs:label>
+    <skos:definition xml:lang="en">A place from which launches are made.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://schema.org/Place"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb4518328bc6a412b85921548ecc82b2d">
+    <owl:inverseOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#launchedFromFacilityOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#FacilityState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Facility State</rdfs:label>
+    <skos:definition xml:lang="en">A State from whose facility the launch is made (Art. I(b)(ii)).</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchingState"/>
+    <owl:equivalentClass rdf:nodeID="N2c93aa8c2ea24510be0c92dd98157e65"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Identifier">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Identifier</rdfs:label>
+    <skos:definition xml:lang="en">An international designator (COSPAR ID).</skos:definition>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LowOrbitObject">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Low Orbit Object</rdfs:label>
+    <skos:definition xml:lang="en">A space object whose apogee is &lt;= 2000 km.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <owl:equivalentClass rdf:nodeID="Ncabbc41a5b7d44e4b739ff9bd156c644"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne49cd9925253403a92a1d6d8f809b06d">
+    <rdf:first rdf:nodeID="N97436b754fdc45dd8b985207fb5eb686"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N677d808c4c494683a3c66e9a96cdec8a">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+    <owl:distinctMembers rdf:nodeID="Nb8792ed3d3764ad3b98a3471abc72ba2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3855856111d543a88f21c7b36e4f3f96">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="N4e766ce5df464fc08f738dac3e42dfe8"/>
+    <owl:someValuesFrom rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nfbabdca3688845b9bb4bd0dc9407bad9">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Absolute"/>
+    <rdf:rest rdf:nodeID="Nef2eca23a41949969c9805e7056904d6"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Organisation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Organisation</rdfs:label>
+    <skos:definition xml:lang="en">An owner/operator organisation.</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Organization"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N833d181bdbef446c884eb714d1bccc13">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchingState"/>
+    <rdf:rest rdf:nodeID="N241ae1bf1d5d460d888c45bfe04be962"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchingOperatorState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Launching Operator State</rdfs:label>
+    <skos:definition xml:lang="en">A State that launches the object (Art. I(a)(i)).</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LaunchingState"/>
+    <owl:equivalentClass rdf:nodeID="N4303f2715241480e807b748da808713f"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#objectName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">objectName</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://schema.org/Place">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf614d23f498746beb12664038c4fc99d">
+    <owl:inverseOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#procuredByState"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na13968572d424bcd9ddc300d68c3ce7c">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N8b39704b14bc4ab1ac835a15e4e8df33"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#EarthObservationSatellite">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Earth Observation Satellite</rdfs:label>
+    <skos:definition xml:lang="en">Satellite used for Earth observation / remote sensing.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Satellite"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#AircraftDamage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Aircraft Damage</rdfs:label>
+    <skos:definition xml:lang="en">Damage caused to aircraft in flight.</skos:definition>
+    <rdfs:subClassOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SignedOnly">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#TreatyStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb4db7fc4195749369dcb6edfd8182aec">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdf:rest rdf:nodeID="Nc121d260b8744851a7e78301fdae8872"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N15d65f35f3a9446b9506cfe988045619">
+    <rdf:first rdf:nodeID="N4226477a010949c9bdf67d56a61e4b31"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#harmsNationalOf">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">harmsNationalOf</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/license">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N24c8a9dc374546cfa805a8790764cd58">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:complementOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#LiabilityConventionParty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N014b359e5ffe4b12a489c153a6c37e0a">
+    <owl:inverseOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#launchedFromTerritoryOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#causedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">causedBy</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#DamageEvent"/>
+    <rdfs:range rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3cc0d22c06774041a53e465b66ef02d2">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N8aa9f7c9de3b4360b9ae7d06c0bb4013"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc4203df901ca4699a78628cce972a838">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:nodeID="N49130a0f460440a5bdf655a4a0b3310a"/>
+    <owl:someValuesFrom rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N1fd0a0acb04b47b9920fd67627d360fa">
+    <rdf:first rdf:nodeID="N66a8a148fd274b63ab71b6a1d27f3b92"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc121d260b8744851a7e78301fdae8872">
+    <rdf:first rdf:nodeID="N1f36721d330c4e0eb0b8b6244939e234"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#unRegistrationDoc">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">unRegistrationDoc</rdfs:label>
+    <rdfs:domain rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Ratified">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#TreatyStatus"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na68f4fd55f8d418cb3fc097619bf645c">
+    <rdf:first rdf:nodeID="Nc4203df901ca4699a78628cce972a838"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N37089572ec72400db2a85dd694e0934e">
+    <rdf:first rdf:nodeID="N11a2c622ef6a48c7bb35a05582a79c7e"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N59dc6802de964847a4b22ed9e951473a">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State"/>
+    <rdf:rest rdf:nodeID="N7e3d465b221b43aaa7a5594e2e068ea7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb8792ed3d3764ad3b98a3471abc72ba2">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#Ratified"/>
+    <rdf:rest rdf:nodeID="N843510ae27264732b4b641230a8a5820"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N560bf551b10c41b082f235963839b9a5">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:oneOf rdf:nodeID="Nf490a9c818dc42778b5a640d800a9bde"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#ClaimableLaunchingState">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Claimable Launching State</rdfs:label>
+    <skos:definition xml:lang="en">A launching State that is also a Convention party.</skos:definition>
+    <owl:equivalentClass rdf:nodeID="Ncba3699ae83f497e927ff7383fd3df0b"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#State">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">State</rdfs:label>
+    <skos:definition xml:lang="en">A sovereign State (also a schema:Country).</skos:definition>
+    <rdfs:subClassOf rdf:resource="http://schema.org/Country"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2003/01/geo/wgs84_pos#long">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N43f0fe68a0e547b09e7aaf3e1bd769b4">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="N089dcc770fa04b23a9bb16165d426306"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/source">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8aa9f7c9de3b4360b9ae7d06c0bb4013">
+    <rdf:first rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#SpaceObject"/>
+    <rdf:rest rdf:nodeID="N9cfe3ab32500432a82e8e60538b90798"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne1d4fd6134a04ad6ac2280e110a69bb0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:unionOf rdf:nodeID="Nce136582b1df4fd1ae6b87e011b4c765"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://schema.org/Country">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N4e766ce5df464fc08f738dac3e42dfe8">
+    <owl:inverseOf rdf:resource="https://syeda-khadija-hassan.github.io/spaceliablity/ontology#launchedByState"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://xmlns.com/foaf/0.1/Organization">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+</rdf:RDF>
