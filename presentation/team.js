@@ -5,5 +5,5 @@ const TEAM = [
   { name: "Rida Fakhar", reg: "2024540", role: "Protégé and GraphDB",
     did: ["Ontology in Protégé", "Reasoner checks", "GraphDB setup", "Motivation", "Reflection"] },
   { name: "Zara Gul Samoo", reg: "2024679", role: "Front end and slides",
-    did: ["Interactive web app", "Demo video", "This presentation", "Motivation", "Reflection"] }
+    did: ["Data collection", "Conceptual model", "Interactive web app", "Demo video", "This presentation", "Motivation", "Reflection"] }
 ];
