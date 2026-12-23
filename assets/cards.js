@@ -25,6 +25,18 @@ function mountGlobe({data, parentElement}) {
   if (root.sig !== sig) { root.sig = sig; root.replaceChildren(globeBox(data.globe, [], data.height)); }
 }
 
+// ---------- verdict (Investigate) ----------
+function mountVerdict({data, parentElement}) {
+  const root = rootOf(parentElement), sig = JSON.stringify(data); if (root.sig === sig) return; root.sig = sig;
+  const tray = h("div", {class: "tray"}, h("div"));
+  const cards = data.cards.map((o, i) => { const b = h("button", {class: "v slide" + (o.liable ? " hot" : ""), "aria-pressed": "false", style: `--c:${o.color};animation-delay:${.1 + i * .14}s`, onclick: () => {
+      const on = b.getAttribute("aria-pressed") === "true"; cards.forEach(x => x.setAttribute("aria-pressed", "false")); tray.classList.toggle("open", !on); if (on) return; b.setAttribute("aria-pressed", "true");
+      tray.firstChild.replaceChildren(h("div", {class: "note", style: `--c:${o.color}`}, h("b", {}, `Why ${o.name}?`), h("span", {}, o.why))); }},
+    h("div", {class: "map"}, shape(o.id, 118) || o.icon), h("div", {class: "info"}, h("b", {}, o.name), h("div", {class: "stamp", style: `animation-delay:${.5 + i * .14}s`}, `${o.icon} ${o.short}`),
+      h("div", {class: "links"}, o.links.map(([e, t]) => h("span", {}, `${e} ${t}`))), h("small", {}, "Tap to see why"))); return b; });
+  root.replaceChildren(h("div", {class: "big-head slide", role: "status"}, data.head), data.note ? h("p", {class: "lead"}, data.note) : "", h("div", {class: "tags"}, data.tags.map(([e, t], i) => h("span", {class: "slide", style: `animation-delay:${.1 + i * .1}s`}, `${e} ${t}`))), h("div", {class: "vs"}, cards), tray);
+}
+
 // ---------- quiz ----------
 const LIME = "#8ee000", PINK = "#ff5fa2";
 const rules = () => h("div", {class: "rules"}, [

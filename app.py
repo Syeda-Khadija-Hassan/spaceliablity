@@ -60,12 +60,6 @@ sat_label = lambda i: f"{BY_ID.name[i]}  ({BY_ID.cospar[i]})"
 # ---------- building blocks ----------
 STYLE = """<style>
 .stMainBlockContainer{padding-top:4.5rem}h1{font-size:2.2rem!important;text-wrap:balance}
-.verdict{font-size:1.9rem;line-height:1.2;font-weight:700;margin:.2rem 0 .3rem;text-wrap:balance}
-.sub{color:#b4c1d6;margin:0 0 .9rem;max-width:70ch}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:.6rem}
-.card{background:#13203a;border:1px solid #263a5e;border-radius:8px;padding:14px 16px}
-.card h4{margin:0 0 2px;padding:0;font-size:1.15rem}.card p{margin:.45rem 0 0;font-size:.93rem;color:#c3cee0}
-.res{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.95rem}.res i{width:12px;height:12px;border-radius:3px;flex:none}
 .legend{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;font-size:.9rem;color:#c3cee0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}.legend .dot{border-radius:50%}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.93rem;margin:.2rem 0 .6rem!important;padding:0}.facts b{color:#9fb0c9;font-weight:400}
 </style>"""
@@ -75,7 +69,7 @@ ASSET = lambda f: (Path(__file__).parent / "assets" / f).read_text(encoding="utf
 def globe_data(countries, markers=(), arcs=(), orbit=None, center=(75, 25)):
     return {"countries": countries, "markers": list(markers), "arcs": list(arcs), "orbit": orbit, "center": center}
 
-CARDS = {k: st.components.v2.component(f"sl_{k.lower()}", css=ASSET("cards.css"), js=ASSET("globe.js") + ASSET("cards.js") + f"\nexport default mount{k};\n") for k in ("Globe", "Quiz", "Ask")}
+CARDS = {k: st.components.v2.component(f"sl_{k.lower()}", css=ASSET("cards.css"), js=ASSET("globe.js") + ASSET("cards.js") + f"\nexport default mount{k};\n") for k in ("Globe", "Verdict", "Quiz", "Ask")}
 def globe(data, height=520):
     CARDS["Globe"](data={"globe": data, "height": height}, key="globe")
 
@@ -96,6 +90,17 @@ def explain(row, victim):
     if row["status"] not in (None, "Ratified"): return f"{name(row['state'])} is not a party to the Convention" + (" (signed but not ratified)." if row["status"] == "SignedOnly" else ".")
     if "victim State" in row["reason"]: return f"{name(victim)} is not a party, so it has no claim under the Convention in this model."
     return row["reason"]
+
+LINKS = {"launched the object": ["🚀", "Launched it"], "procured the launch": ["📝", "Ordered it"], "launch from its territory": ["📍", "Its land"], "launch from its facility": ["🏗️", "Its launch pad"]}
+country = lambda iso: {"iso": iso, "name": name(iso), "id": MAP.get(iso, ("",))[0]}
+
+def verdict_card(iso, row, victim):
+    """One answer card: colour, icon, a few words, and the full reason for whoever taps it."""
+    if row is None: return {**country(iso), "liable": False, "color": "#33486e", "icon": "👋", "short": "Not involved", "why": f"{name(iso)} had no part in this launch."}
+    ok = row["result"].startswith("liable"); why = row["reason"]
+    short, icon = (("Could be liable", "⚖️") if row["result"] == "liable" else ("Liable if at fault", "⚖️")) if ok else ("Victim was invited", "🎟️") if "VII(b)" in why else ("Its own citizen", "🪪") if "VII(a)" in why \
+        else ("Not in the treaty", "✍️") if row["status"] not in (None, "Ratified") else ("Victim's State is not in the treaty", "✍️") if "victim State" in why else ("Unknown", "❓")
+    return {**country(iso), "liable": ok, "color": result_style(row["result"])[0], "icon": icon, "short": short, "why": f"Link to the launch: {row['grounds']}. {explain(row, victim)}"}
 
 def case_globe(sat, rows, victim, reveal=True):
     """Globe for one case and the colours that need a key. reveal=False hides the answer (used by the quiz)."""
@@ -148,25 +153,16 @@ def investigate():
         if summary["joint_and_several"]: sub += " The victim can claim the full amount from any of these States (Article V)."
     else:
         head, sub = "No State could be held liable under the Convention", "The cards show why each launching State drops out. Other law may still apply."
-    cards = "".join(f"<div class='card'><h4>{esc(name(r['state']))}</h4><div class='res'><i style='background:{result_style(r['result'])[0]}'></i>{result_style(r['result'])[1]}</div>"
-                    f"<p>Its link to the launch: {esc(r['grounds'])}.</p><p>{esc(explain(r, ss.victim))}</p></div>" for r in rows)
-    st.html(f"<div class='verdict'>{esc(head)}</div><p class='sub'>{esc(sub)}</p><div class='cards'>{cards}</div>")
+    tags = [["⚖️", "Fault must be proved" if space else "No fault needed"]] if liable else []
+    if liable and summary["joint_and_several"]: tags.append(["💰", "Claim the full amount from any one of them"])
+    CARDS["Verdict"](data={"head": head, "tags": tags, "note": "" if liable else sub, "cards": [{**verdict_card(r["state"], r, ss.victim), "links": [v for k, v in LINKS.items() if k in r["grounds"]]} for r in rows]}, key="verdict")
     report = "\n".join([f"# Case: {sat_label(ss.sat)}", "", f"- Damage: {DAMAGE[ss.harm].split(' ', 1)[1]}", f"- Victim from: {name(ss.victim)}", f"- Took part or was invited: {'yes' if ss.participant else 'no'}", "",
                         f"**{head}.** {sub}", ""] + [f"- **{name(r['state'])}**: {result_style(r['result'])[1]}. Link: {r['grounds']}. {explain(r, ss.victim)}" for r in rows] + ["", f"_{summary['disclaimer']}_"])
     st.download_button("Download case report", report, f"case_{ss.sat}.md", icon=":material/download:")
 
 
 # ---------- page 2: quiz ----------
-country = lambda iso: {"iso": iso, "name": name(iso), "id": MAP.get(iso, ("",))[0]}
 HARM = {"surface": {"icon": "🏠", "title": "A house", "where": "hit on the ground"}, "aircraft": {"icon": "✈️", "title": "An aircraft", "where": "hit in flight"}, "space": {"icon": "🛰️", "title": "A satellite", "where": "hit in space"}}
-
-def verdict_card(iso, row, victim):
-    """One answer card: colour, icon, a few words, and the full reason for whoever taps it."""
-    if row is None: return {**country(iso), "liable": False, "color": "#33486e", "icon": "👋", "short": "Not involved", "why": f"{name(iso)} had no part in this launch."}
-    ok = row["result"].startswith("liable"); why = row["reason"]
-    short, icon = (("Liable", "⚖️") if row["result"] == "liable" else ("Liable if at fault", "⚖️")) if ok else ("Victim was invited", "🎟️") if "VII(b)" in why else ("Its own citizen", "🪪") if "VII(a)" in why \
-        else ("Not in the treaty", "✍️") if row["status"] not in (None, "Ratified") else ("Victim's State is not in the treaty", "✍️") if "victim State" in why else ("Unknown", "❓")
-    return {**country(iso), "liable": ok, "color": result_style(row["result"])[0], "icon": icon, "short": short, "why": f"Link to the launch: {row['grounds']}. {explain(row, victim)}"}
 
 def new_deck(n=5):
     """Pick n satellites and let the engine judge each case. The page only shows the result."""
