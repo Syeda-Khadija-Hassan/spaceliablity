@@ -113,10 +113,36 @@ function mountAsk({data, parentElement, setStateValue}) {
   const chips = list => { const w = h("div", {class: "chips"}), add = l => l.map(([t, x]) => h("span", {class: "chip"}, t, x ? h("em", {}, x) : null)); w.append(...add(list.slice(0, 30)));
     if (list.length > 30) { const m = h("button", {class: "ghost", onclick: () => m.replaceWith(...add(list.slice(30)))}, `Show ${list.length - 30} more`); w.append(m); } return w; };
   const tray = h("div", {class: "tray"}, h("div")), top = Math.max(1, ...a.groups.map(g => g.value || 0));
-  const cards = a.groups.map((g, i) => { const inner = [pic(g.id, g.icon, 60), h("b", {}, g.name), g.label ? h("div", {class: "v"}, g.label) : null, g.value ? h("div", {class: "bar"}, h("i", {style: `width:${Math.max(3, 100 * g.value / top)}%`})) : null, g.note ? h("small", {}, g.note) : null], style = `animation-delay:${Math.min(i, 10) * .07}s`;
+  const cards = a.groups.map((g, i) => { const inner = [pic(g.id, g.icon, 60), h("b", {}, g.name), g.label ? h("div", {class: "count"}, g.label) : null, g.value ? h("div", {class: "bar"}, h("i", {style: `width:${Math.max(3, 100 * g.value / top)}%`})) : null, g.note ? h("small", {}, g.note) : null], style = `animation-delay:${Math.min(i, 10) * .07}s`;
     if (!g.items.length) return h("div", {class: "g slide", style}, inner);
     const b = h("button", {class: "g slide", style, "aria-pressed": "false", onclick: () => { const on = b.getAttribute("aria-pressed") === "true"; cards.forEach(x => x.setAttribute("aria-pressed", "false")); tray.classList.toggle("open", !on); if (!on) { b.setAttribute("aria-pressed", "true"); tray.firstChild.replaceChildren(chips(g.items)); } }}, inner); return b; });
   const body = h("div", {}, a.message ? h("div", {class: "note"}, h("b", {}, a.message), h("span", {}, a.hint)) : null, a.globe ? globeBox(a.globe, [[LIME, "Launch site"]]) : null, cards.length ? h("div", {class: "groups"}, cards) : null, tray, a.items.length ? chips(a.items) : null);
   box.replaceChildren(h("div", {class: "ans slide"}, hero, body));
   const first = cards.find(b => b.tagName === "BUTTON"); if (first) first.click();
+}
+
+// ---------- the table and the query behind a question ----------
+const TOKENS = /(<[^>\s]*>)|("[^"]*")|(#.*)|([?$]\w+)|\b(SELECT|DISTINCT|WHERE|FILTER|NOT|EXISTS|OPTIONAL|UNION|BIND|AS|GROUP|ORDER|BY|HAVING|COUNT|GROUP_CONCAT|SAMPLE|SEPARATOR|STR|STRAFTER|STRSTARTS|LANG|IN|SERVICE|LIMIT|DESC|ASC|VALUES|PREFIX|ASK|MINUS|IF|CONTAINS|REPLACE|COALESCE|BOUND)\b|(\w*:[\w-]+)/gi;
+const colour = text => { const out = []; let at = 0;
+  for (const m of text.matchAll(TOKENS)) { out.push(text.slice(at, m.index)); const kind = ["", "uri", "str", "com", "var", "key", "term"][m.slice(1).findIndex(Boolean) + 1]; out.push(h("span", {class: "t-" + kind}, m[0])); at = m.index + m[0].length; }
+  out.push(text.slice(at) + "\n"); return out; };
+
+function mountCode({data, parentElement, setTriggerValue}) {
+  const root = rootOf(parentElement), sig = JSON.stringify(data); if (root.sig === sig) return; root.sig = sig;
+  const view = h("pre", {"aria-hidden": "true"}), edit = h("textarea", {"aria-label": "SPARQL query", spellcheck: "false", autocapitalize: "off", autocomplete: "off"});
+  const go = h("button", {class: "go", onclick: () => run()}, "▶ Run"), reset = h("button", {class: "ghost", onclick: () => { edit.value = data.original; paint(); run(); }}, "Back to the original");
+  const run = () => { go.textContent = "Running…"; setTriggerValue("run", edit.value); };
+  const paint = () => { view.replaceChildren(...colour(edit.value)); reset.hidden = edit.value.trim() === data.original; };
+  edit.value = data.query; edit.oninput = paint; edit.onkeydown = e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } }; paint();
+  const copy = h("button", {class: "ghost", onclick: async () => { const all = data.prefixes.map(([n, u]) => `PREFIX ${n} ${u}\n`).join("") + edit.value; try { await navigator.clipboard.writeText(all); copy.textContent = "Copied"; } catch { copy.textContent = "Copy not allowed"; } setTimeout(() => copy.textContent = "Copy", 1500); }}, "Copy");
+  const pre = h("div", {class: "tray"}, h("div", {}, h("div", {class: "pfx"}, data.prefixes.map(([n, u]) => h("div", {}, h("b", {}, n), h("span", {}, u))))));
+  const pbtn = h("button", {class: "ghost", "aria-expanded": "false", onclick: () => pbtn.setAttribute("aria-expanded", pre.classList.toggle("open"))}, `${data.prefixes.length} prefixes`);
+  const query = h("div", {class: "ide"}, h("div", {class: "idebar"}, h("i"), h("i"), h("i"), h("span", {}, data.key + ".rq"), pbtn, copy), pre, h("div", {class: "ed"}, view, edit),
+    data.error ? h("div", {class: "err", role: "alert"}, data.error) : null,
+    h("div", {class: "idefoot"}, go, reset, h("span", {class: "keyline"}, h("span", {class: "t-var"}, "?blank to fill"), h("span", {class: "t-term"}, "vocabulary term"), h("span", {class: "t-key"}, "command"))));
+  const save = () => { const q = v => `"${v.replaceAll('"', '""')}"`, a = h("a", {href: URL.createObjectURL(new Blob(["\ufeff" + [data.columns, ...data.rows].map(r => r.map(q).join(",")).join("\r\n")], {type: "text/csv"})), download: data.key + ".csv"}); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+  const table = data.rows.length ? h("div", {}, h("div", {class: "tw", tabindex: "0"}, h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "#"), data.columns.map(c => h("th", {}, c)))), h("tbody", {}, data.rows.map((r, i) => h("tr", {}, h("td", {}, String(i + 1)), r.map(v => h("td", {}, v))))))), h("div", {class: "idefoot"}, h("button", {class: "ghost", onclick: save}, "Download CSV"))) : h("div", {class: "note"}, "No rows to show.");
+  const panes = {query, table}, tray = h("div", {class: "tray"}, h("div")), tabs = [["query", "🧠", "See the query"], ["table", "📋", `See the table (${data.rows.length})`]].map(([k, e, t]) => h("button", {class: "tab", "data-k": k, onclick: () => pick(window.slCodeTab === k ? "" : k)}, h("span", {"aria-hidden": "true"}, e), t));
+  const pick = k => { window.slCodeTab = k; tabs.forEach(b => b.setAttribute("aria-expanded", b.dataset.k === k)); tray.classList.toggle("open", !!k); if (k) { panes[k].classList.add("slide"); tray.firstChild.replaceChildren(panes[k]); } };
+  root.replaceChildren(h("div", {class: "tabs"}, tabs), tray); pick(window.slCodeTab || "");
 }

@@ -69,7 +69,7 @@ ASSET = lambda f: (Path(__file__).parent / "assets" / f).read_text(encoding="utf
 def globe_data(countries, markers=(), arcs=(), orbit=None, center=(75, 25)):
     return {"countries": countries, "markers": list(markers), "arcs": list(arcs), "orbit": orbit, "center": center}
 
-CARDS = {k: st.components.v2.component(f"sl_{k.lower()}", css=ASSET("cards.css"), js=ASSET("globe.js") + ASSET("cards.js") + f"\nexport default mount{k};\n") for k in ("Globe", "Verdict", "Quiz", "Ask")}
+CARDS = {k: st.components.v2.component(f"sl_{k.lower()}", css=ASSET("cards.css"), js=ASSET("globe.js") + ASSET("cards.js") + f"\nexport default mount{k};\n") for k in ("Globe", "Verdict", "Quiz", "Ask", "Code")}
 def globe(data, height=520):
     CARDS["Globe"](data={"globe": data, "height": height}, key="globe")
 
@@ -259,6 +259,11 @@ def picture(df, v):
             out["globe"] = globe_data({}, [{"at": [float(r["long"]), float(r["lat"])], "r": 8, "color": LIME, "tip": str(r[col])} for _, r in df.iterrows()], center=(75, 25))
     return out
 
+def split_query(q):
+    """PREFIX lines as (name, address) pairs, and the rest of the query."""
+    found = re.findall(r"^\s*PREFIX\s+(\S*:)\s*(<[^>]*>)\s*$", q, flags=re.M | re.I)
+    return found, re.sub(r"^\s*PREFIX\s+\S*:\s*<[^>]*>\s*$\n?", "", q, flags=re.M | re.I).strip()
+
 def questions():
     st.title("Ask the graph")
     files = sorted((Path(__file__).parent / "graphdb/queries").glob("*.rq"), key=lambda p: (int(re.search(r"\d+", p.stem)[0]), p.stem))
@@ -276,9 +281,16 @@ def questions():
         else:
             if df.empty: answer.update(message="Nothing missing" if pick == "CQ4b" else "Nothing matches", hint="Every launching State has a known treaty status." if pick == "CQ4b" else "No row in the graph fits this query.")
     CARDS["Ask"](data={"cards": [{"key": k, "icon": view(k)[0], "title": view(k)[1], "live": "_federated" in k} for k in Q], "pick": pick, "answer": answer}, key="askcards", on_pick_change=lambda: None)
-    with st.expander("Table and SPARQL", icon=":material/code:"):
-        if len(df): st.dataframe(df, hide_index=True, width="stretch")
-        st.text_area("Change the query and press Ctrl+Enter", Q[pick][1], height=320, key=f"q_{pick}")
+    # the query without its PREFIX lines, which the panel shows separately
+    prefixes, main = split_query(Q[pick][1])
+    def run():
+        text = ss[f"code_{pick}"].run
+        if text is None: return
+        own = {n for n, _ in split_query(text)[0]}; ss.runs = ss.get("runs", 0) + 1
+        ss[f"q_{pick}"] = "".join(f"PREFIX {n} {u}\n" for n, u in prefixes if n not in own) + text
+    shown = split_query(ss.get(f"q_{pick}", Q[pick][1]))[1]
+    CARDS["Code"](data={"key": pick, "runs": ss.get("runs", 0), "prefixes": prefixes, "query": shown, "original": main, "error": answer["hint"] if answer["unit"] == "No answer" else "",
+                        "columns": list(df.columns), "rows": df.astype(object).where(df.notna(), "").astype(str).values.tolist()}, key=f"code_{pick}", on_run_change=run)
 
 
 st.html(STYLE)

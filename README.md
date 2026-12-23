@@ -16,7 +16,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app has four pages: **Investigate** (build an incident and see who could be liable, on a globe), **You be the judge** (a five-case quiz with cards that flip), **Explore** (filters, launch sites, charts) and **Ask the graph** (the competency questions as cards, with the table and SPARQL underneath). It works offline; only the two Wikidata questions need internet and GraphDB.
+The app has four pages: **Investigate** (build an incident and see who could be liable, on a globe), **You be the judge** (a five-case quiz with cards that flip), **Explore** (filters, launch sites, charts) and **Ask the graph** (the competency questions as cards, with an editable query and the table underneath). It works offline; only the two Wikidata questions need internet and GraphDB.
 
 **GraphDB:** see [graphdb/README.md](graphdb/README.md).
 
