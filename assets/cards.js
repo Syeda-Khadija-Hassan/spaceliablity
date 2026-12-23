@@ -98,14 +98,12 @@ function mountAsk({data, parentElement, setStateValue}) {
   let rail = root.querySelector(".rail"), box = root.querySelector(".box");
   if (!rail) {
     rail = h("div", {class: "rail"}); box = h("div", {class: "box"});
-    const move = d => rail.scrollBy({left: d * 520, behavior: "smooth"});
-    root.append(h("div", {class: "nav"}, h("button", {"aria-label": "Earlier questions", onclick: () => move(-1)}, "←"), h("button", {"aria-label": "More questions", onclick: () => move(1)}, "→")), rail, box);
+    root.append(rail, box);
   }
-  if (!rail.childElementCount) data.cards.forEach((q, i) => rail.append(h("button", {class: "q slide", style: `animation-delay:${Math.min(i, 8) * .05}s`, "data-k": q.key}, h("i", {"aria-hidden": "true"}, q.icon), h("b", {}, q.title), h("small", {}, q.key.split("_")[0] + (q.live ? " · live" : "")))));
+  if (!rail.childElementCount) data.cards.forEach((q, i) => rail.append(h("button", {class: "q slide", style: `animation-delay:${i * .03}s`, "data-k": q.key}, h("span", {class: "cq"}, q.key.split("_")[0]), h("i", {"aria-hidden": "true"}, q.icon), h("b", {}, q.title), q.live ? h("small", {title: "Also asks Wikidata; needs GraphDB"}, "live") : null)));
   const mark = k => [...rail.children].forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
-  for (const b of rail.children) b.onclick = () => { if (b.getAttribute("aria-pressed") === "true") return; mark(b.dataset.k); b.scrollIntoView({behavior: "smooth", inline: "center", block: "nearest"}); box.classList.add("wait"); setStateValue("pick", b.dataset.k); };
+  for (const b of rail.children) b.onclick = () => { if (b.getAttribute("aria-pressed") === "true") return; mark(b.dataset.k); box.classList.add("wait"); setStateValue("pick", b.dataset.k); };
   mark(data.pick); box.classList.remove("wait");
-  if (!box.sig) { const b = [...rail.children].find(x => x.dataset.k === data.pick); if (b) rail.scrollLeft = b.offsetLeft - rail.offsetLeft - (rail.clientWidth - b.offsetWidth) / 2; }
   const sig = JSON.stringify([data.pick, data.answer]); if (box.sig === sig) return; box.sig = sig;
 
   const a = data.answer, num = h("div", {class: "n"}, "0"), hero = h("div", {class: "hero"}, a.message ? h("div", {class: "n", "aria-hidden": "true"}, a.icon) : num, h("b", {}, a.unit), h("p", {}, a.question));
