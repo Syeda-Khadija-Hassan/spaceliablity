@@ -7,7 +7,7 @@ import liability_engine as LE
 st.set_page_config(page_title="Space Liability Explorer", page_icon="🛰️", layout="wide")
 SL, GEO = LE.SL, Namespace("http://www.w3.org/2003/01/geo/wgs84_pos#")
 ENDPOINT = os.environ.get("GRAPHDB_URL", "http://localhost:7200") + "/repositories/spaceliability"
-LIABLE, FAULT, VICTIM, OUT = "#e0566a", "#bf8a00", "#2fa8b5", "#8291ab"      # result colours; always shown together with a text label
+LIABLE, FAULT, VICTIM, OUT, BLUE = "#e5484d", "#b98a00", "#8b6cf0", "#7d879b", "#3a86f0"      # result colours; always shown together with a text label
 
 # ISO code -> (numeric id in the world map, label position lon, lat)
 MAP = {"PK": ("586", 69, 30), "IN": ("356", 79, 22), "BD": ("050", 90, 24), "NP": ("524", 84, 28), "LK": ("144", 81, 7), "BT": ("064", 90.5, 27.5),
@@ -63,9 +63,10 @@ STYLE = """<style>
 .verdict{font-size:1.9rem;line-height:1.2;font-weight:700;margin:.2rem 0 .3rem;text-wrap:balance}
 .sub{color:#b4c1d6;margin:0 0 .9rem;max-width:70ch}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:.6rem}
-.card{background:#1a2436;border:1px solid #2c3a52;border-radius:8px;padding:14px 16px}
+.card{background:#13203a;border:1px solid #263a5e;border-radius:8px;padding:14px 16px}
 .card h4{margin:0 0 2px;padding:0;font-size:1.15rem}.card p{margin:.45rem 0 0;font-size:.93rem;color:#c3cee0}
 .res{display:flex;gap:8px;align-items:center;font-weight:600;font-size:.95rem}.res i{width:12px;height:12px;border-radius:3px;flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;font-size:.9rem;color:#c3cee0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}.legend .dot{border-radius:50%}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.93rem;margin:.2rem 0 .6rem!important;padding:0}.facts b{color:#9fb0c9;font-weight:400}
 </style>"""
 esc = lambda s: html.escape(str(s))
@@ -73,8 +74,8 @@ esc = lambda s: html.escape(str(s))
 def globe(countries, markers=(), arcs=(), orbit=None, center=(75, 25), height=520):
     data = {"countries": countries, "markers": list(markers), "arcs": list(arcs), "orbit": orbit, "center": center}
     js = (Path(__file__).parent / "assets/globe.js").read_text(encoding="utf-8")
-    st.components.v1.html(f"""<style>body{{margin:0;background:#0e1420;overflow:hidden}}canvas{{width:100%;height:{height}px;display:block;cursor:grab;touch-action:none}}canvas:active{{cursor:grabbing}}
-#t{{position:absolute;max-width:210px;pointer-events:none;background:#1a2436;color:#e8edf6;border:1px solid #3b4d6b;border-radius:6px;padding:6px 9px;font:13px/1.4 'Source Sans','Segoe UI',sans-serif}}</style>
+    st.components.v1.html(f"""<style>body{{margin:0;background:#0a1222;overflow:hidden}}canvas{{width:100%;height:{height}px;display:block;cursor:grab;touch-action:none}}canvas:active{{cursor:grabbing}}
+#t{{position:absolute;max-width:210px;pointer-events:none;background:#13203a;color:#e8edf6;border:1px solid #35507f;border-radius:6px;padding:6px 9px;font:13px/1.4 'Source Sans','Segoe UI',sans-serif}}</style>
 <canvas id="c" role="img" aria-label="Globe with the launch site and the launching States"></canvas><div id="t" hidden></div>
 <script>{js}</script><script>drawGlobe(document.getElementById("c"),document.getElementById("t"),{json.dumps(data).replace("</", "<\\/")})</script>""", height=height)
 
@@ -105,9 +106,13 @@ def draw_case(sat, rows, victim, reveal=True):
         num, lon, lat = MAP[row["state"]]; color, label = result_style(row["result"])
         both = " (also the victim's country)" if row["state"] == victim else ""
         countries[num] = {"color": color if not both else VICTIM, "name": name(row["state"]), "at": [lon, lat], "tip": f"{name(row['state'])}{both}: {label.lower()}"}
-        arcs.append({"from": site, "to": [lon, lat], "color": color if color != OUT else "#a9b6cb"})
-    globe(countries, [{"at": site, "r": 6, "color": "#ffffff", "label": "Launch site", "tip": r.site}], arcs,
-          {"inc": r.inc, "h": .14 + min(.3, r.apogee / 36000 * .3), "lon": r.lon, "lat": r.lat, "name": r["name"]}, [r.lon * .6 + 75 * .4 if 0 < r.lon < 140 else r.lon, r.lat])
+        arcs.append({"from": site, "to": [lon, lat], "color": color if color != OUT else "#ffffff"})
+    globe(countries, [{"at": site, "r": 6, "color": "#ffffff", "tip": f"Launch site: {r.site}"}], arcs,
+          {"inc": r.inc, "h": .14 + min(.3, r.apogee / 36000 * .3), "lon": r.lon, "lat": r.lat}, [r.lon * .6 + 75 * .4 if 0 < r.lon < 140 else r.lon, r.lat])
+
+    seen = dict.fromkeys(result_style(x["result"]) for x in rows if x["state"] != victim) if reveal else {}
+    keys = [("#ffffff", "Launch site", "dot"), (VICTIM, "Victim's country", "")] + [(c, t, "") for c, t in seen]
+    st.html("<div class='legend'>" + "".join(f"<span><i class='{k}' style='background:{c}'></i>{t}</span>" for c, t, k in keys) + "</div>")
 
 
 # ---------- page 1: investigate ----------
@@ -133,7 +138,6 @@ def investigate():
     summary, rows = LE.assess(g, ss.sat, ss.harm, ss.victim, ss.participant)
     with right:
         draw_case(ss.sat, rows, ss.victim)
-        st.caption("Drag to turn the globe, hover a coloured country for details. The orbit has the real inclination; height is not to scale.")
     liable = summary["potentially_liable"]; space = ss.harm == "space"
     if liable:
         head = f"{listing(liable)} could be liable" + (" if fault is proved" if space else "")
@@ -221,21 +225,19 @@ def explore():
     if owners: d = d[d.owner.isin(owners)]
     if kinds: d = d[d.kinds.map(lambda k: bool(set(k) & set(kinds)))]
     if d.empty: st.info("No satellite matches these filters. Remove one to see more."); return
-    m = st.columns(4)
-    m[0].metric("Satellites", len(d)); m[1].metric("Launched by another State", int((d.owner != d.launcher).sum())); m[2].metric("Launch sites", d.site.nunique()); m[3].metric("With several launching States", int((d.states > 1).sum()))
     left, right = st.columns([6, 5], gap="large")
     with left:
         s = d.groupby(["site", "lat", "lon"]).size().reset_index(name="n").sort_values("n", ascending=False)
-        globe({}, [{"at": [r.lon, r.lat], "r": 4 + 2.2 * r.n ** .5, "color": "#6f9be0", "alpha": .85, "label": r.site.split(",")[0] if i < 3 else "", "tip": f"{r.site}: {r.n} satellite{'s' if r.n > 1 else ''}"} for i, r in enumerate(s.itertuples())], center=(80, 25), height=560)
-        st.caption("Launch sites; bigger circles launched more of the selected satellites. Drag to turn, hover for numbers.")
+        globe({}, [{"at": [r.lon, r.lat], "r": 4 + 2.2 * r.n ** .5, "color": BLUE, "alpha": .9, "tip": f"{r.site}: {r.n} satellite{'s' if r.n > 1 else ''}"} for r in s.itertuples()], center=(80, 25), height=560)
+        st.html("<div class='legend'><span><i class='dot' style='background:#3a86f0'></i>Launch site, larger means more satellites</span></div>")
     with right:
         cnt = d.assign(state=d.launcher.map(name)).groupby("state").size().reset_index(name="satellites")
         st.markdown("**Which State launched them**")
         base = alt.Chart(cnt).encode(y=alt.Y("state:N", sort="-x", title=None), x=alt.X("satellites:Q", title=None, axis=None), tooltip=[alt.Tooltip("state:N", title="State"), alt.Tooltip("satellites:Q", title="Satellites")])
-        st.altair_chart((base.mark_bar(color="#5b8def", cornerRadiusEnd=4, height=16) + base.mark_text(align="left", dx=5, color="#e8edf6").encode(text="satellites:Q")).properties(height=30 * len(cnt) + 10))
+        st.altair_chart((base.mark_bar(color=BLUE, cornerRadiusEnd=4, height=16) + base.mark_text(align="left", dx=5, color="#e8edf6").encode(text="satellites:Q")).properties(height=30 * len(cnt) + 10))
         st.markdown("**Satellites per launch year**")
         yr = d.groupby("year").size().reset_index(name="satellites")
-        st.altair_chart(alt.Chart(yr).mark_bar(color="#5b8def", cornerRadiusEnd=3, width=7).encode(
+        st.altair_chart(alt.Chart(yr).mark_bar(color=BLUE, cornerRadiusEnd=3, width=7).encode(
             x=alt.X("year:Q", title=None, axis=alt.Axis(format="d", grid=False, tickMinStep=1), scale=alt.Scale(domain=[years[0] - 1, years[1] + 1])), y=alt.Y("satellites:Q", title=None, axis=alt.Axis(tickMinStep=1, tickCount=4)),
             tooltip=[alt.Tooltip("year:Q", title="Year", format="d"), alt.Tooltip("satellites:Q", title="Satellites")]).properties(height=210))
     st.markdown("**The list**")

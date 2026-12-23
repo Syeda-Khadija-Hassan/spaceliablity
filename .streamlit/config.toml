@@ -1,10 +1,10 @@
 [theme]
 base = "dark"
-primaryColor = "#4a7fe6"
-backgroundColor = "#0e1420"
-secondaryBackgroundColor = "#1a2436"
+primaryColor = "#3a86f0"
+backgroundColor = "#0a1222"
+secondaryBackgroundColor = "#13203a"
 textColor = "#e8edf6"
-borderColor = "#2c3a52"
+borderColor = "#263a5e"
 baseRadius = "8px"
 
 [browser]
