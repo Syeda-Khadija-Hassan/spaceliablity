@@ -16,6 +16,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+The app has four pages: **Investigate** (build an incident and see who could be liable, on a globe), **You be the judge** (a five-case quiz), **Explore** (filters, launch sites, charts) and **Ask the graph** (the competency questions). It works offline; only the two Wikidata questions need internet and GraphDB.
+
 **GraphDB:** see [graphdb/README.md](graphdb/README.md).
 
 **Notebook:** put the input files in `data/` (see [data/README.md](data/README.md)), start GraphDB if you want sections 12.1 and the federated queries, then run all cells. HermiT and Pellet need Java.
@@ -27,6 +29,8 @@ streamlit run app.py
 | `Space_Liability_KG_Project_final (2).ipynb` | Full pipeline |
 | `liability_engine.py` | Rules and explanations (written by the notebook) |
 | `app.py` | Streamlit app (written by the notebook) |
+| `assets/` | Globe used by the app; source in `assets/src/globe.js` (d3-geo, topojson-client, world-atlas, bundled with esbuild) |
+| `.streamlit/config.toml` | App colours |
 | `output/ontology_no_individuals.ttl` / `.owl` | Ontology without individuals |
 | `output/ontology_with_individuals.ttl` | Ontology with all individuals |
 | `output/ontology_hand_annotated_10.ttl` | Ten hand-annotated satellites |

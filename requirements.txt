@@ -8,4 +8,5 @@ networkx
 matplotlib
 requests
 gdown
-streamlit
+streamlit>=1.69
+altair
