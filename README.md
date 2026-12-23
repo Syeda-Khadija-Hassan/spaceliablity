@@ -16,7 +16,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The app has four pages: **Investigate** (build an incident and see who could be liable, on a globe), **You be the judge** (a five-case quiz), **Explore** (filters, launch sites, charts) and **Ask the graph** (the competency questions). It works offline; only the two Wikidata questions need internet and GraphDB.
+The app has four pages: **Investigate** (build an incident and see who could be liable, on a globe), **You be the judge** (a five-case quiz with cards that flip), **Explore** (filters, launch sites, charts) and **Ask the graph** (the competency questions as cards, with the table and SPARQL underneath). It works offline; only the two Wikidata questions need internet and GraphDB.
 
 **GraphDB:** see [graphdb/README.md](graphdb/README.md).
 
@@ -29,7 +29,7 @@ The app has four pages: **Investigate** (build an incident and see who could be 
 | `Space_Liability_KG_Project_final (2).ipynb` | Full pipeline |
 | `liability_engine.py` | Rules and explanations (written by the notebook) |
 | `app.py` | Streamlit app (written by the notebook) |
-| `assets/` | Globe used by the app; source in `assets/src/globe.js` (d3-geo, topojson-client, world-atlas, bundled with esbuild) |
+| `assets/` | `cards.js` and `cards.css`: sliding cards of the quiz and question pages. `globe.js`: the globe; source in `assets/src/globe.js` (d3-geo, topojson-client, world-atlas, bundled with esbuild) |
 | `.streamlit/config.toml` | App colours |
 | `output/ontology_no_individuals.ttl` / `.owl` | Ontology without individuals |
 | `output/ontology_with_individuals.ttl` | Ontology with all individuals |

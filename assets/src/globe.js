@@ -1,5 +1,5 @@
 // Self-contained canvas globe that keeps revolving: live day/night side, highlighted States, launch sites, lifted arcs and a satellite on its orbit inclination.
-import {geoOrthographic, geoPath, geoCircle, geoRotation, geoInterpolate, geoContains, geoDistance} from "d3-geo";
+import {geoOrthographic, geoAzimuthalEqualArea, geoArea, geoCentroid, geoPath, geoCircle, geoRotation, geoInterpolate, geoContains, geoDistance} from "d3-geo";
 import {feature, mesh} from "topojson-client";
 import world from "world-atlas/countries-110m.json";
 const RAD = Math.PI / 180, DEG = 180 / Math.PI;
@@ -7,12 +7,17 @@ const countries = feature(world, world.objects.countries).features, borders = me
 // where the Sun is overhead right now (good to about one degree)
 const sun = () => { const n = new Date(), day = (n - Date.UTC(n.getUTCFullYear(), 0, 1)) / 864e5, b = 2 * Math.PI * (day - 81) / 365;
   return [180 - (day % 1) * 360 - (9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b)) / 4, 23.44 * Math.sin(b)]; };
+// outline of one country as an SVG path (main land only, so that France is not drawn with Guiana)
+window.countryShape = (id, size) => { const f = countries.find(c => c.id === id); if (!f) return "";
+  const parts = (f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates).map(c => ({type: "Polygon", coordinates: c})).sort((a, b) => geoArea(b) - geoArea(a));
+  const o = {type: "MultiPolygon", coordinates: parts.filter(p => geoArea(p) > .25 * geoArea(parts[0])).map(p => p.coordinates)}, c = geoCentroid(o);
+  return geoPath(geoAzimuthalEqualArea().rotate([-c[0], -c[1]]).fitSize([size, size], o)).digits(1)(o); };
 const HOLD = 2.5, SPIN = 8;                        // seconds on the launch site before revolving, then degrees per second
 window.drawGlobe = (canvas, tip, d) => {
   const ctx = canvas.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hi = countries.filter(c => d.countries[c.id]).map(c => ({...c, ...d.countries[c.id]}));
   const proj = geoOrthographic().clipAngle(90), path = geoPath(proj, ctx);
-  let W, H, R, rot = [-d.center[0] + (still ? 0 : 70), -d.center[1] * .7, 0], target = [-d.center[0], -d.center[1] * .7], drag = null, hover = false, t0 = performance.now(), last = t0, resume = t0 + HOLD * 1000, spun = false;
+  let W, H, R, rot = [-d.center[0] + (still ? 0 : 70), -d.center[1] * .7, 0], target = [-d.center[0], -d.center[1] * .7], drag = null, hover = false, t0 = performance.now(), last = t0, resume = t0 + HOLD * 1000, spun = false, seen = false;
   const size = () => { const k = devicePixelRatio || 1; W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * k; canvas.height = H * k; ctx.setTransform(k, 0, 0, k, 0, 0); R = Math.min(W, H) / (d.orbit ? 2.45 : 2.3); proj.translate([W / 2, H / 2]).scale(R); };
   // point at height h above the surface -> screen position, and whether the globe hides it
   const lift = (p, h) => { const [l, f] = geoRotation(rot)(p), x = Math.cos(f * RAD) * Math.sin(l * RAD), y = Math.sin(f * RAD), z = Math.cos(f * RAD) * Math.cos(l * RAD);
@@ -26,6 +31,8 @@ window.drawGlobe = (canvas, tip, d) => {
     orbit = u => [lon(u0 + u) + node, Math.asin(Math.sin(i) * Math.sin(u0 + u)) * DEG];
   }
   const frame = now => {
+    if (canvas.isConnected) seen = true; else if (seen) return;        // the page was left: stop drawing
+    if (!W) return void requestAnimationFrame(frame);
     const t = (now - t0) / 1000, dt = Math.min(.1, (now - last) / 1000); last = now;
     if (still && !spun) { rot = [...target, 0]; spun = true; }
     else if (!drag && !still) {
@@ -60,5 +67,5 @@ window.drawGlobe = (canvas, tip, d) => {
     const m = d.markers.find(m => m.p && m.p.on && Math.hypot(m.p.x - q[0], m.p.y - q[1]) < m.r + 6), inside = Math.hypot(q[0] - W / 2, q[1] - H / 2) < R;
     const c = !m && inside && hi.find(c => geoContains(c, proj.invert(q))), s = m ? m.tip : c ? c.tip : "";
     hover = !!s; tip.hidden = !s; if (s) { tip.textContent = s; tip.style.left = Math.min(q[0] + 14, W - 230) + "px"; tip.style.top = q[1] + 14 + "px"; } };
-  addEventListener("resize", () => { size(); if (still) requestAnimationFrame(frame); }); size(); requestAnimationFrame(frame);
+  new ResizeObserver(() => { size(); if (still) requestAnimationFrame(frame); }).observe(canvas); size(); requestAnimationFrame(frame);
 };
