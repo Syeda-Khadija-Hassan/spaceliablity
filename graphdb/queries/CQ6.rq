@@ -1,0 +1,12 @@
+# CQ6: States potentially liable if Badr-B damages property in India
+PREFIX sl: <https://syeda-khadija-hassan.github.io/spaceliablity/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?state (GROUP_CONCAT(DISTINCT ?g; separator=", ") AS ?grounds) WHERE {
+      BIND(<https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IN> AS ?victim) ?victim a sl:LiabilityConventionParty .
+      ?ground rdfs:subPropertyOf sl:hasLaunchingState . ?sat sl:cosparID "2001-056C" ; ?ground ?s . ?s a sl:LiabilityConventionParty ; rdfs:label ?state .
+      FILTER(?s != ?victim) BIND(STRAFTER(STR(?ground), "#") AS ?g) } GROUP BY ?state ORDER BY ?state

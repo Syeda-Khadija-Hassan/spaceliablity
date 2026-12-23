@@ -1,0 +1,11 @@
+rdflib
+pandas
+owlrl
+owlready2==0.47
+pdfplumber
+SPARQLWrapper
+networkx
+matplotlib
+requests
+gdown
+streamlit

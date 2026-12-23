@@ -1,0 +1,14 @@
+# CQ11: federated: launch vehicle and operator according to Wikidata
+PREFIX sl: <https://syeda-khadija-hassan.github.io/spaceliablity/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?name ?ourVehicle ?wikidataVehicle ?wikidataOperator WHERE {
+  ?sat a sl:Satellite ; sl:objectName ?name ; sl:launchedOn/sl:usesVehicle/rdfs:label ?ourVehicle ; sl:ownedBy/sl:belongsToState/rdfs:label "Pakistan"@en ; owl:sameAs ?wd .
+  FILTER(STRSTARTS(STR(?wd), "http://www.wikidata.org/entity/"))
+  SERVICE <https://query.wikidata.org/sparql> {
+    ?wd wdt:P375 ?v . ?v rdfs:label ?wikidataVehicle . FILTER(LANG(?wikidataVehicle) = "en")
+    OPTIONAL { ?wd wdt:P137 ?o . ?o rdfs:label ?wikidataOperator . FILTER(LANG(?wikidataOperator) = "en") } } } ORDER BY ?name

@@ -458,8 +458,8 @@ sl:SpaceObject a owl:Class ;
     skos:definition "An object launched into outer space (Art. I(d) of the Convention includes component parts, launch vehicle and parts thereof)."@en .
 
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( sl:Absolute sl:FaultBased ) .
+    owl:distinctMembers ( sl:Ratified sl:SignedOnly sl:DeclarationAccepted sl:NoAction ) .
 
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( sl:Ratified sl:SignedOnly sl:DeclarationAccepted sl:NoAction ) .
+    owl:distinctMembers ( sl:Absolute sl:FaultBased ) .
 

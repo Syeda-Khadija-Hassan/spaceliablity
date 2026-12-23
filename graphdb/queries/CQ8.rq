@@ -1,0 +1,11 @@
+# CQ8: Article VII exclusions
+PREFIX sl: <https://syeda-khadija-hassan.github.io/spaceliablity/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?event ?reason WHERE { ?d rdfs:label ?event ; sl:causedBy ?o .
+      { ?d sl:harmsNationalOf ?v . ?o sl:hasLaunchingState ?v . BIND("VII(a): victim is a national of a launching State (that State is excluded)" AS ?reason) }
+      UNION { ?d sl:victimExcludedUnderArticleVIIb true . BIND("VII(b): participant / invitee (no liability inferred)" AS ?reason) } }

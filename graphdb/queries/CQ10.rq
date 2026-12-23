@@ -1,0 +1,9 @@
+# CQ10: State that is launching State for most foreign-owned satellites
+PREFIX sl: <https://syeda-khadija-hassan.github.io/spaceliablity/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?stateLabel (COUNT(DISTINCT ?sat) AS ?n) WHERE { ?sat sl:hasLaunchingState ?s ; sl:ownedBy/sl:belongsToState ?owner . FILTER(?s != ?owner) ?s rdfs:label ?stateLabel } GROUP BY ?stateLabel ORDER BY DESC(?n) LIMIT 3

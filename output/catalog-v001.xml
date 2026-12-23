@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Lets Protege resolve the owl:imports of ontology_hand_annotated_10.ttl to the local T-Box file -->
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri name="https://syeda-khadija-hassan.github.io/spaceliablity/ontology" uri="ontology_no_individuals.ttl"/>
+</catalog>

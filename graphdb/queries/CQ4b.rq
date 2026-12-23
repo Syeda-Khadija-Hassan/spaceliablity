@@ -1,0 +1,9 @@
+# CQ4b: launching States with UNKNOWN status (open world)
+PREFIX sl: <https://syeda-khadija-hassan.github.io/spaceliablity/ontology#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT DISTINCT ?state WHERE { ?s a sl:LaunchingState ; rdfs:label ?state . FILTER NOT EXISTS { ?s sl:liabilityStatus ?x } }

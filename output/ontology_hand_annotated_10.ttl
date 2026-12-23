@@ -394,6 +394,7 @@
                     owl:oneOf ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ) ] ;
             owl:onProperty sl:hasLaunchingState ],
         owl:NamedIndividual,
+        sl:LunarSpacecraft,
         sl:Satellite ;
     rdfs:label "ICUBE-Q" ;
     sl:cosparID "2024-083C" ;
@@ -566,20 +567,6 @@
     sl:liabilityStatus sl:Ratified .
 
 [] a owl:Axiom ;
-    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
-    owl:annotatedProperty sl:launchedFromTerritoryOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
-    sl:confidence "high" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
-    owl:annotatedProperty sl:launchedFromTerritoryOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
-    sl:confidence "high" .
-
-[] a owl:Axiom ;
     dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
     owl:annotatedProperty sl:launchedByState ;
     owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> ;
@@ -589,28 +576,38 @@
 [] a owl:Axiom ;
     dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
     owl:annotatedProperty sl:launchedByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
     owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
     sl:confidence "medium" .
 
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BD> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BT> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/FR> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IL> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IR> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IT> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/JP> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KP> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KR> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/LK> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/NP> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/NZ> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/UA> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ) .
+
 [] a owl:Axiom ;
-    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
-    owl:annotatedProperty sl:procuredByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
     sl:confidence "medium" .
 
 [] a owl:Axiom ;
     dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
     owl:annotatedProperty sl:launchedFromFacilityOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-044A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
     sl:confidence "high" .
 
 [] a owl:Axiom ;
-    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
-    owl:annotatedProperty sl:launchedFromTerritoryOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> ;
     owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
     sl:confidence "high" .
 
@@ -619,27 +616,6 @@
     owl:annotatedProperty sl:procuredByState ;
     owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
     owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
-    sl:confidence "medium" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
-    owl:annotatedProperty sl:procuredByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
-    sl:confidence "medium" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
-    owl:annotatedProperty sl:procuredByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
-    sl:confidence "medium" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
-    owl:annotatedProperty sl:launchedByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
     sl:confidence "medium" .
 
 [] a owl:Axiom ;
@@ -650,24 +626,17 @@
     sl:confidence "medium" .
 
 [] a owl:Axiom ;
-    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
-    owl:annotatedProperty sl:launchedByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
-    sl:confidence "medium" .
-
-[] a owl:Axiom ;
     dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
     owl:annotatedProperty sl:launchedFromTerritoryOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-044A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
     sl:confidence "high" .
 
 [] a owl:Axiom ;
     dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
     owl:annotatedProperty sl:launchedFromTerritoryOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
     sl:confidence "high" .
 
 [] a owl:Axiom ;
@@ -680,37 +649,72 @@
 [] a owl:Axiom ;
     dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
     owl:annotatedProperty sl:launchedFromFacilityOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
     sl:confidence "high" .
 
 [] a owl:Axiom ;
-    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
-    owl:annotatedProperty sl:launchedFromTerritoryOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-044A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
     sl:confidence "high" .
 
 [] a owl:Axiom ;
     dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
     owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-044A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
     owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> ;
     owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
     sl:confidence "high" .
 
 [] a owl:Axiom ;
-    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
-    owl:annotatedProperty sl:launchedByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
     owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
-    sl:confidence "medium" .
+    sl:confidence "high" .
 
 [] a owl:Axiom ;
     dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
     owl:annotatedProperty sl:launchedFromTerritoryOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> ;
     sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
 
 [] a owl:Axiom ;
     dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
@@ -720,9 +724,37 @@
     sl:confidence "high" .
 
 [] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
     dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
     owl:annotatedProperty sl:launchedFromFacilityOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> ;
     owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
     sl:confidence "high" .
 
@@ -734,27 +766,6 @@
     sl:confidence "medium" .
 
 [] a owl:Axiom ;
-    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
-    owl:annotatedProperty sl:launchedFromFacilityOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
-    sl:confidence "high" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
-    owl:annotatedProperty sl:launchedByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
-    sl:confidence "medium" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
-    owl:annotatedProperty sl:launchedFromTerritoryOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
-    sl:confidence "high" .
-
-[] a owl:Axiom ;
     dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
     owl:annotatedProperty sl:launchedFromTerritoryOf ;
     owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> ;
@@ -762,11 +773,39 @@
     sl:confidence "high" .
 
 [] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2011-042A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
     dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
     owl:annotatedProperty sl:procuredByState ;
     owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> ;
     owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
     sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
+    owl:annotatedProperty sl:launchedFromFacilityOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
+    sl:confidence "high" .
 
 [] a owl:Axiom ;
     dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
@@ -776,75 +815,37 @@
     sl:confidence "medium" .
 
 [] a owl:Axiom ;
+    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
+    owl:annotatedProperty sl:procuredByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
+    owl:annotatedProperty sl:launchedByState ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> ;
+    sl:confidence "medium" .
+
+[] a owl:Axiom ;
     dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
     owl:annotatedProperty sl:launchedByState ;
     owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> ;
     owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
     sl:confidence "medium" .
+
+[] a owl:Axiom ;
+    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
+    owl:annotatedProperty sl:launchedFromTerritoryOf ;
+    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
+    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
+    sl:confidence "high" .
 
 [] a owl:Axiom ;
     dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
     owl:annotatedProperty sl:procuredByState ;
     owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2013-066S> ;
     owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
-    sl:confidence "medium" .
-
-[] a owl:AllDifferent ;
-    owl:distinctMembers ( <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BD> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/BT> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/FR> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IL> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IN> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IR> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/IT> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/JP> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KP> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KR> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/KZ> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/LK> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/NP> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/NZ> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/RU> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/UA> <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ) .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: country of launch site (hand-checked table); Art. I(b)(i)" ;
-    owl:annotatedProperty sl:launchedFromTerritoryOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/1990-059A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
-    sl:confidence "high" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
-    owl:annotatedProperty sl:procuredByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2001-056C> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
-    sl:confidence "medium" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
-    owl:annotatedProperty sl:launchedFromFacilityOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2018-056B> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
-    sl:confidence "high" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
-    owl:annotatedProperty sl:launchedFromFacilityOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-164A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
-    sl:confidence "high" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: GCAT owner State (owner assumed to be the launch customer); Art. I(a)(ii)" ;
-    owl:annotatedProperty sl:procuredByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/PK> ;
-    sl:confidence "medium" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
-    owl:annotatedProperty sl:launchedFromFacilityOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-104A> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
-    sl:confidence "high" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: facility State of launch site (default = territory); Art. I(b)(ii)" ;
-    owl:annotatedProperty sl:launchedFromFacilityOf ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2024-083C> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/CN> ;
-    sl:confidence "high" .
-
-[] a owl:Axiom ;
-    dct:source "hand-annotated: launch-vehicle -> State table; Art. I(a)(i)" ;
-    owl:annotatedProperty sl:launchedByState ;
-    owl:annotatedSource <https://syeda-khadija-hassan.github.io/spaceliablity/id/satellite/2025-009AW> ;
-    owl:annotatedTarget <https://syeda-khadija-hassan.github.io/spaceliablity/id/state/US> ;
     sl:confidence "medium" .
 

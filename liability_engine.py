@@ -47,12 +47,12 @@ RULES = [
        ?o sl:hasLaunchingState ?s . ?s a sl:LiabilityConventionParty . ?v a sl:LiabilityConventionParty . FILTER(?s != ?v) }"""),
 ]
 
-def materialize(g, verbose=False):
+def materialize(g, verbose=False, rules=RULES):
     """Return a NEW graph = g + all inferred triples (rules applied once, in order; they are stratified so one pass suffices)."""
     out = Graph()
     for p, n in g.namespaces(): out.bind(p, n)
     for t in g: out.add(t)
-    for name, q in RULES:
+    for name, q in rules:
         before = len(out); out.update(PFX + q)
         if verbose: print(f"{name:75s} +{len(out) - before}")
     return out
@@ -70,23 +70,27 @@ def iso_of(g, state):
     v = g.value(state, SCHEMA.identifier)
     return str(v) if v is not None else _local(state)
 
+def id_of(node):
+    """Last part of a URI, e.g. the sat_id of a satellite."""
+    return _local(node)
+
 def label_of(g, node):
     v = g.value(node, RDFS.label)
     return str(v) if v is not None else _local(node)
 
-def launching_states(g, cospar):
-    """{iso: [ground labels]} for one satellite, from the asserted sub-property facts (works on raw or materialised graph)."""
-    sat = URIRef(f"{BASE}/id/satellite/{cospar}"); res = {}
+def launching_states(g, sat_id):
+    """{iso: [ground labels]} for one satellite (sat_id = last part of its URI: the COSPAR ID, or COSPAR_JCAT when GCAT gives two objects one COSPAR ID), from the asserted sub-property facts (works on raw or materialised graph)."""
+    sat = URIRef(f"{BASE}/id/satellite/{sat_id}"); res = {}
     for prop, text in GROUNDS.items():
         for st in g.objects(sat, SL[prop]): res.setdefault(iso_of(g, st), []).append(text)
     return res
 
-def assess(g, cospar, harm, victim_iso, participant=False):
+def assess(g, sat_id, harm, victim_iso, participant=False):
     """Explainable liability assessment. harm in {'surface','aircraft','space'}. Returns (summary, rows)."""
     harm = harm.lower(); absolute = harm in ("surface", "aircraft")
     ltype, art = ("Absolute", "Art. II") if absolute else ("FaultBased", "Art. III")
     victim = URIRef(f"{BASE}/id/state/{victim_iso}"); vstat = status_of(g, victim)
-    states = launching_states(g, cospar); rows = []
+    states = launching_states(g, sat_id); rows = []
     for iso, grounds in sorted(states.items()):
         st = URIRef(f"{BASE}/id/state/{iso}"); sstat = status_of(g, st)
         if participant:
@@ -104,7 +108,7 @@ def assess(g, cospar, harm, victim_iso, participant=False):
             why = f"launching State + party; {art} -> {ltype}"
         rows.append({"state": iso, "grounds": "; ".join(grounds), "status": sstat, "result": res, "reason": why})
     liable = [r["state"] for r in rows if r["result"].startswith("liable")]
-    summary = {"satellite": cospar, "liability_type": ltype, "article": art, "launching_states": sorted(states),
+    summary = {"satellite": sat_id, "liability_type": ltype, "article": art, "launching_states": sorted(states),
                "potentially_liable": liable,
                "joint_and_several": len(liable) > 1 and "Art. V: launching States are jointly and severally liable" or None,
                "disclaimer": "Potential liability under the 1972 Convention only; academic prototype, not legal advice."}
